@@ -6,7 +6,7 @@
 <link rel="preload" as="image" href="mpc-hero-background.jpg">
 <title>My Property Connections – The property portal for channel partners</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg%2Bxml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20149.93%20149.93%22%20role=%22img%22%20aria-label=%22My%20Property%20Connections%22%3E%3Ccircle%20fill=%22%23e1fcad%22%20cx=%2274.96%22%20cy=%2274.96%22%20r=%2274.96%22/%3E%3Cg%3E%3Cg%20transform=%22translate(74.96%2074.96)%20scale(1.12)%20translate(-74.96%20-74.96)%22%3E%3Cpath%20fill=%22%23122023%22%20d=%22M66.50,94.66%2066.50,67.85%2061.90,63.25%2054.41,63.25%2054.41,94.66%2043.66,94.66%2043.66,67.85%2039.06,63.25%2031.57,63.25%2031.57,94.66%2020.82,94.66%2020.82,52.66%2042.75,52.66%2053.25,63.16%2053.25,52.66%2065.77,52.66%2077.27,64.16%2077.27,94.66Z%22/%3E%3Cpath%20fill=%22%23122023%22%20d=%22M90.77,111.45%2090.77,100.87%20109.94,100.87%20114.54,96.27%20114.54,94.66%2093.79,94.66%2082.29,83.16%2082.29,52.66%2093.04,52.66%2093.04,79.47%2097.64,84.07%20114.54,84.07%20114.54,52.66%20125.29,52.66%20125.29,99.95%20113.79,111.45Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="description" content="My Property Connections is a house and land property portal for approved channel partners. See what's available, request a hold and submit EOIs in one place.">
+<meta name="description" content="My Property Connections is a house and land property portal for approved channel partners. See what's available, download client brochures, request a hold and submit EOIs in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
@@ -140,6 +140,13 @@
   .features{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4);margin-top:var(--space-12)}
   .mpc-card{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-6);display:flex;flex-direction:column;min-height:280px;transition:background .2s var(--ease),transform .2s var(--ease)}
   .mpc-card:hover{background:var(--surface-overlay);transform:translateY(-2px)}
+  .mpc-card.has-burst{position:relative}
+  .new-burst{position:absolute;top:-18px;right:-14px;width:64px;height:64px;display:grid;place-items:center;transform:rotate(12deg);pointer-events:none}
+  .new-burst svg{position:absolute;inset:0;width:100%;height:100%;fill:#e1fcad;filter:drop-shadow(0 4px 10px rgba(0,34,51,.35));animation:burst-spin 24s linear infinite}
+  .new-burst span{position:relative;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#11425d}
+  @keyframes burst-spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.new-burst svg{animation:none}}
+  @media (max-width:520px){.new-burst{top:-14px;right:-6px;width:56px;height:56px}}
   .mpc-card .num{font-family:var(--font-display);font-size:14px;color:var(--accent)}
   .mpc-card h3{margin-top:var(--space-4);font-family:var(--font-sans);font-size:20px;line-height:1.3;font-weight:500}
   .mpc-card p{margin-top:auto;padding-top:var(--space-8);font-size:13px;line-height:1.55;color:var(--ink-muted)}
@@ -389,8 +396,8 @@
       </div>
       <div class="features">
         <article class="mpc-card reveal"><span class="num">01</span><h3>Current listings and availability</h3><p>Every listing with the details that matter for its type: price, size, zoning, yield. Filter by type, suburb or status.</p></article>
-        <article class="mpc-card reveal"><span class="num">02</span><h3>Request a hold</h3><p>Reserve a property for sale in a couple of clicks. You'll see exactly when the hold is approved and when it expires.</p></article>
-        <article class="mpc-card reveal"><span class="num">03</span><h3>Submit an EOI</h3><p>Submit your client's expression of interest with their offer, deposit and documents attached and consent recorded.</p></article>
+        <article class="mpc-card reveal has-burst"><span class="new-burst" aria-label="New"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,0.0 59.1,10.0 71.7,5.0 75.6,17.9 89.1,18.8 86.9,32.2 98.7,38.9 91.0,50.0 98.7,61.1 86.9,67.8 89.1,81.2 75.6,82.1 71.7,95.0 59.1,90.0 50.0,100.0 40.9,90.0 28.3,95.0 24.4,82.1 10.9,81.2 13.1,67.8 1.3,61.1 9.0,50.0 1.3,38.9 13.1,32.2 10.9,18.8 24.4,17.9 28.3,5.0 40.9,10.0"/></svg><span>New</span></span><span class="num">02</span><h3>Download a brochure for your client</h3><p>Turn any listing into a clean PDF brochure with price, size and key details in one click, ready to send straight to your client.</p></article>
+        <article class="mpc-card reveal"><span class="num">03</span><h3>Request a hold and submit an EOI</h3><p>Reserve a property in a couple of clicks and see exactly when the hold is approved and when it expires. When your client is ready, submit their EOI with offer, deposit and documents attached.</p></article>
         <article class="mpc-card reveal"><span class="num">04</span><h3>Stay notified</h3><p>Get told when a hold is approved or about to expire, and when new listings or price changes land.</p></article>
       </div>
     </div>
@@ -444,7 +451,7 @@
       <button class="mpc-btn mpc-btn-primary" data-open="access">Request access <span class="arr">→</span></button>
     </div>
     <div class="foot-cols">
-      <div><h4>Platform</h4><a href="#features">Current listings</a><a href="#features">Holds</a><a href="#features">EOIs and applications</a><a href="#features">Notifications</a></div>
+      <div><h4>Platform</h4><a href="#features">Current listings</a><a href="#features">Client brochures</a><a href="#features">Holds and EOIs</a><a href="#features">Notifications</a></div>
       <div><h4>Property types</h4><a href="#types">House and land</a><a href="#types">Residential sales</a><a href="#types">Commercial property</a><a href="#types">Land sales</a><a href="#types">Investment sales</a><a href="#types">Development sales</a></div>
       <div><h4>Partners</h4><a href="#" data-open="access">Request access</a><a href="#" data-portal>Partner login</a><a href="#faq">FAQ</a></div>
       <div><h4>Contact</h4><a href="#faq">Support</a><a href="#top">Melbourne, VIC</a></div>
