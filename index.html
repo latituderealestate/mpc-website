@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" as="image" href="mpc-hero-background.jpg">
+<title>My Property Connections – The property portal for channel partners</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg%2Bxml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20149.93%20149.93%22%20role=%22img%22%20aria-label=%22My%20Property%20Connections%22%3E%3Ccircle%20fill=%22%23e1fcad%22%20cx=%2274.96%22%20cy=%2274.96%22%20r=%2274.96%22/%3E%3Cg%3E%3Cg%20transform=%22translate(74.96%2074.96)%20scale(1.12)%20translate(-74.96%20-74.96)%22%3E%3Cpath%20fill=%22%23122023%22%20d=%22M66.50,94.66%2066.50,67.85%2061.90,63.25%2054.41,63.25%2054.41,94.66%2043.66,94.66%2043.66,67.85%2039.06,63.25%2031.57,63.25%2031.57,94.66%2020.82,94.66%2020.82,52.66%2042.75,52.66%2053.25,63.16%2053.25,52.66%2065.77,52.66%2077.27,64.16%2077.27,94.66Z%22/%3E%3Cpath%20fill=%22%23122023%22%20d=%22M90.77,111.45%2090.77,100.87%20109.94,100.87%20114.54,96.27%20114.54,94.66%2093.79,94.66%2082.29,83.16%2082.29,52.66%2093.04,52.66%2093.04,79.47%2097.64,84.07%20114.54,84.07%20114.54,52.66%20125.29,52.66%20125.29,99.95%20113.79,111.45Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="My Property Connections is a house and land property portal for approved channel partners. See what's available, request a hold and submit EOIs in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== MPC Design System tokens (dark theme) ===== */
+  :root{
+    --brand-lime:#e1fcad; --brand-lime-deep:#cbeb8d; --brand-teal:#11425d; --brand-black:#002233; --brand-charcoal:#002233;
+    --surface:#002233; --surface-raised:#11425d; --surface-overlay:#0d3550;
+    --line:rgba(255,255,255,.11); --line-strong:#5a7d94;
+    --ink:#f6f2e8; --ink-muted:#a9c2d6;
+    --accent:#e1fcad; --accent-strong:#cbeb8d; --on-accent:#11425d; --accent-fill:#e1fcad; --on-accent-fill:#11425d;
+    --focus-ring:#e1fcad; --status-error:#ff8a7a;
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px; --space-24:96px; --space-32:128px;
+    --radius-sm:4px; --radius-md:8px; --radius-lg:16px; --radius-pill:999px;
+    --content-width:1200px;
+    --font-display:"Archivo","Arial",sans-serif; --font-sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px;border-radius:4px}
+  h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+  p{margin:0}
+  .wrap{max-width:var(--content-width);margin:0 auto;padding-inline:var(--space-8)}
+  @media (max-width:760px){.wrap{padding-inline:var(--space-4)}}
+
+  /* ===== Type ===== */
+  .display-xl{font-family:var(--font-display);font-size:clamp(44px,6.4vw,80px);line-height:.98;letter-spacing:-.02em}
+  .display-l{font-family:var(--font-display);font-size:clamp(36px,4.6vw,56px);line-height:1.02;letter-spacing:-.02em}
+  .heading-1{font-family:var(--font-display);font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.015em}
+  .body-l{font-size:18px;line-height:1.6}
+  .muted{color:var(--ink-muted)}
+
+  /* ===== Components ===== */
+  .mpc-label{display:inline-flex;align-items:center;gap:var(--space-2);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:var(--radius-sm);background:var(--accent-fill);color:var(--on-accent-fill)}
+  .mpc-label-quiet{background:var(--surface-raised);color:var(--ink-muted)}
+  .mpc-btn{display:inline-flex;align-items:center;gap:var(--space-2);font-size:14px;line-height:20px;font-weight:500;padding:12px 22px;border-radius:var(--radius-pill);border:1px solid transparent;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
+  .mpc-btn-primary{background:var(--accent);color:var(--on-accent)}
+  .mpc-btn-primary:hover{background:var(--accent-strong)}
+  .mpc-btn .ico{width:16px;height:16px;flex:none;margin-left:-2px}
+  .mpc-btn-outline{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .mpc-btn-outline:hover{background:var(--surface-overlay)}
+  .mpc-btn-link{background:none;padding:0;color:var(--accent);border:0}
+  .mpc-btn-sm{padding:8px 16px;font-size:13px}
+  .mpc-btn .arr{display:inline-block;transition:transform .15s var(--ease)}
+  .mpc-btn:hover .arr{transform:translateX(3px)}
+
+  /* ===== Nav ===== */
+  .nav{position:absolute;top:0;left:0;right:0;z-index:5}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);padding-block:var(--space-6)}
+  /* Logo: final artwork (MPC design system, assets/Logos) */
+  .logo{display:inline-block;line-height:0;text-decoration:none}
+  .logo-svg{display:block;height:46px;width:auto}
+  @media (max-width:520px){.logo-svg{height:38px}}
+  .nav ul{display:flex;gap:var(--space-8);list-style:none;margin:0;padding:0;font-size:14px}
+  .nav ul a{text-decoration:none;color:var(--ink-muted);transition:color .15s}
+  .nav ul a:hover{color:var(--ink)}
+  .nav-cta{display:flex;gap:var(--space-3)}
+  @media (max-width:900px){.nav ul{display:none}}
+  @media (max-width:520px){.nav-cta .mpc-btn-primary{display:none}}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;min-height:max(640px,100svh);overflow:hidden;isolation:isolate;
+    background:radial-gradient(60% 55% at 72% 115%, rgba(225,252,173,.30), rgba(203,235,141,.08) 45%, transparent 75%), var(--surface)}
+  .hero-fade{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,34,51,.94) 0%,rgba(0,34,51,.6) 36%,rgba(0,34,51,0) 62%)}
+
+  /* ===== Hero background image (sits under the connections animation) ===== */
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:url(mpc-hero-background.jpg) 78% 100% / cover no-repeat;opacity:.6;filter:hue-rotate(115deg) saturate(1.3)}
+  @media (min-width:761px){
+    .hero-fade{-webkit-mask-image:linear-gradient(180deg,#000 40%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(180deg,#000 40%,rgba(0,0,0,.55) 100%)}
+  }
+  @media (max-width:760px){
+    .hero::before{background-position:72% 0;background-size:auto 62%;
+      -webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 62%);mask-image:linear-gradient(180deg,#000 45%,transparent 62%)}
+  }
+  .hero-content{position:absolute;z-index:1;left:0;right:0;bottom:clamp(48px,10vh,104px)}
+  .hero-content .inner{max-width:680px}
+  .hero h1{margin-top:var(--space-6)}
+  .hero p.body-l{color:var(--ink-muted);max-width:46ch;margin-top:var(--space-6)}
+  .hero-by{display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-12);font-size:11px;line-height:16px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+  .hero-by a{line-height:0;color:#c0d6ea;transition:color .15s}
+  .hero-by a:hover{color:#f6f2e8}
+  .lat-logo-sm{display:block;height:36px;width:auto;shape-rendering:geometricPrecision}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
+  @media (max-width:760px){
+    .hero-content{bottom:calc(var(--space-6) + env(safe-area-inset-bottom,0px))}
+    .hero h1{margin-top:var(--space-4);font-size:40px;line-height:1}
+    .hero p.body-l{font-size:16px;line-height:1.55;margin-top:var(--space-4)}
+    .hero-actions{margin-top:var(--space-6)}
+    .hero-actions .mpc-btn{padding:11px 18px}
+    .hero-by{margin-top:var(--space-6)}
+    .lat-logo-sm{height:30px}
+    .hero-fade{background:linear-gradient(0deg,rgba(0,34,51,.96) 0%,rgba(0,34,51,.75) 45%,rgba(0,34,51,0) 62%)}
+  }
+
+  /* ===== Sections ===== */
+  section{padding-block:var(--space-24)}
+  @media (max-width:760px){section{padding-block:var(--space-16)}}
+  .section-head{max-width:640px}
+  .section-head .mpc-label{margin-bottom:var(--space-6)}
+  .section-head p{color:var(--ink-muted);margin-top:var(--space-4);max-width:52ch}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+  @media (max-width:860px){.split{grid-template-columns:1fr}}
+  .lede{display:grid;gap:var(--space-4);color:var(--ink-muted);max-width:60ch}
+  .lede p:first-child{color:var(--ink)}
+
+  /* Stats */
+  .mpc-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:var(--space-24);border-top:1px solid var(--line);padding-top:var(--space-12)}
+  .mpc-stat{padding-inline:var(--space-8);border-left:1px solid var(--line)}
+  .mpc-stat:first-child{border-left:0;padding-left:0}
+  .mpc-stat strong{display:block;font-family:var(--font-display);font-weight:300;font-size:clamp(48px,5vw,64px);line-height:1;letter-spacing:-.03em;color:var(--accent)}
+  .mpc-stat span{display:block;margin-top:var(--space-4);font-size:13px;line-height:1.5;color:var(--ink-muted);max-width:26ch}
+  @media (max-width:760px){
+    .mpc-stats{grid-template-columns:1fr;gap:var(--space-8);margin-top:var(--space-16)}
+    .mpc-stat{border-left:0;padding:var(--space-8) 0 0;border-top:1px solid var(--line)}
+    .mpc-stat:first-child{border-top:0;padding-top:0}
+  }
+
+  /* Light theme scope (design system light tokens) */
+  .theme-light{--surface:#f6f2e8;--surface-raised:#ece6d8;--surface-overlay:#c5c0c9;--line:#c5c0c9;--line-strong:#7f97a8;
+    --ink:#002233;--ink-muted:#536c7c;--accent:#11425d;--accent-strong:#16506f;--on-accent:#f6f2e8;--accent-fill:#e1fcad;--on-accent-fill:#11425d;--focus-ring:#11425d;
+    background:var(--surface);color:var(--ink)}
+  .theme-light .mpc-card:hover{background:#c5c0c9}
+
+  /* Features */
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4);margin-top:var(--space-12)}
+  .mpc-card{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-6);display:flex;flex-direction:column;min-height:280px;transition:background .2s var(--ease),transform .2s var(--ease)}
+  .mpc-card:hover{background:var(--surface-overlay);transform:translateY(-2px)}
+  .mpc-card .num{font-family:var(--font-display);font-size:14px;color:var(--accent)}
+  .mpc-card h3{margin-top:var(--space-4);font-family:var(--font-sans);font-size:20px;line-height:1.3;font-weight:500}
+  .mpc-card p{margin-top:auto;padding-top:var(--space-8);font-size:13px;line-height:1.55;color:var(--ink-muted)}
+  @media (max-width:960px){.features{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.features{grid-template-columns:1fr}.mpc-card{min-height:0}}
+
+  /* Property types band */
+  .band{background:var(--surface-raised);border-block:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate}
+  .types-motion{position:absolute;right:0;top:0;width:min(46vw,560px);height:360px;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(225deg,#000 55%,transparent 100%);mask-image:linear-gradient(225deg,#000 55%,transparent 100%)}
+  @media (max-width:760px){.types-motion{width:60vw;height:220px;opacity:.7}}
+  .band .pattern .dot{fill:var(--line-strong);opacity:.5}
+  .band .pattern .node{fill:var(--accent)}
+  .band .pattern .wire{stroke:var(--accent);stroke-width:1.5}
+  .types{list-style:none;margin:var(--space-12) 0 0;padding:0;border-top:1px solid var(--line)}
+  .types li{border-bottom:1px solid var(--line)}
+  .types button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;gap:var(--space-4);padding:var(--space-6) 0}
+  .types button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+  .types .n{font-family:var(--font-display);font-size:14px;color:var(--ink-muted);transition:color .2s}
+  .types .t{font-family:var(--font-display);font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;color:var(--ink-muted);transition:color .2s}
+  .types .meta{font-size:14px;color:var(--ink-muted);max-width:34ch;text-align:right;opacity:0;transform:translateX(-8px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+  .types button:hover .t,.types button.on .t{color:var(--ink)}
+  .types button:hover .n,.types button.on .n{color:var(--accent)}
+  .types button.on .meta,.types button:hover .meta{opacity:1;transform:none}
+  @media (max-width:760px){
+    .types button{grid-template-columns:40px 1fr}
+    .types .meta{grid-column:2;text-align:left;opacity:1;transform:none;display:none}
+    .types button.on .meta{display:block}
+  }
+
+  .in-portal{display:inline-block;vertical-align:middle;margin-left:var(--space-3);font-family:var(--font-sans);font-size:11px;line-height:16px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:var(--radius-sm);background:var(--accent-fill);color:var(--on-accent-fill)}
+  .types-cta{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap;margin-top:var(--space-12)}
+  .types-cta p{font-size:17px;color:var(--ink)}
+
+  /* FAQ */
+  .faq{display:grid;gap:0;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-6) 0;font-size:17px;font-weight:500}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-strong);position:relative;transition:background .2s,border-color .2s}
+  .faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .2s var(--ease)}
+  .faq summary .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .faq details[open] summary .plus{background:var(--accent);border-color:var(--accent)}
+  .faq details[open] summary .plus::before,.faq details[open] summary .plus::after{background:var(--on-accent)}
+  .faq details[open] summary .plus::after{transform:translate(-50%,-50%) rotate(0)}
+  .faq details p{color:var(--ink-muted);padding:0 var(--space-12) var(--space-6) 0;max-width:64ch}
+
+  /* Footer */
+  footer{position:relative;overflow:hidden;isolation:isolate;border-top:1px solid var(--line);
+    background:radial-gradient(50% 70% at 25% 125%, rgba(225,252,173,.26), rgba(203,235,141,.06) 50%, transparent 78%), var(--surface)}
+  .foot-cta{display:flex;justify-content:space-between;align-items:end;gap:var(--space-8);flex-wrap:wrap;padding-block:var(--space-24) var(--space-16)}
+  .foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-8);font-size:14px;padding-bottom:var(--space-12);border-bottom:1px solid var(--line)}
+  .foot-cols h4{margin:0 0 var(--space-3);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+  .foot-cols a{display:block;text-decoration:none;padding-block:4px;color:var(--ink);opacity:.86}
+  .foot-cols a:hover{opacity:1;color:var(--accent)}
+  .by-lat{display:flex;align-items:center;gap:var(--space-6);padding-block:var(--space-12);border-bottom:1px solid var(--line);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+  .by-lat a{line-height:0;color:#f6f2e8}
+  .lat-logo,.mpc-foot-logo{display:block;height:44px;width:auto}
+  @media (max-width:520px){.by-lat{flex-direction:column;align-items:flex-start;gap:var(--space-3)}.lat-logo,.mpc-foot-logo{height:40px}}
+  .foot-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3);font-size:13px;color:var(--ink-muted);padding-block:var(--space-6)}
+  .foot-legal a{text-decoration:none}
+  .foot-legal a:hover{color:var(--ink)}
+  .giant{padding-block:var(--space-12) var(--space-8);line-height:0}
+  .giant .giant-svg{display:block;width:100%;height:auto}
+  @media (max-width:760px){.foot-cols{grid-template-columns:repeat(2,1fr)}}
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+  /* Modal */
+  .scrim{position:fixed;inset:0;z-index:50;background:rgba(0,24,36,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:var(--space-4)}
+  .modal{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:var(--space-8)}
+  .modal h3{font-family:var(--font-display);font-size:28px;line-height:1.2;letter-spacing:-.01em}
+  .modal .note{color:var(--ink-muted);font-size:14px;margin-top:var(--space-2)}
+  .x{float:right;background:none;border:0;color:var(--ink-muted);font-size:24px;line-height:1;margin:-8px -8px 0 0;padding:8px}
+  .x:hover{color:var(--ink)}
+  .field{display:grid;gap:6px;margin-top:var(--space-4)}
+  .field label{font-size:13px;font-weight:500;color:var(--ink-muted)}
+  .field input,.field select{font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);width:100%}
+  .field input::placeholder{color:#76909f}
+  .field input:focus,.field select:focus{outline:2px solid var(--focus-ring);outline-offset:1px;border-color:transparent}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+  @media (max-width:520px){.row2{grid-template-columns:1fr}}
+  .check{display:flex;gap:var(--space-3);align-items:flex-start;font-size:13px;color:var(--ink-muted);margin-top:var(--space-6)}
+  .check input{margin-top:3px;accent-color:var(--brand-lime)}
+  .modal-actions{display:flex;gap:var(--space-3);justify-content:flex-end;margin-top:var(--space-8)}
+  .modal.theme-light{background:#f6f2e8;border-color:#c5c0c9;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .theme-light .field input::placeholder{color:#5f7889}
+  .theme-light .check input{accent-color:var(--brand-teal)}
+  .modal.soon .mpc-label{margin-bottom:var(--space-4)}
+  .modal.soon .note{font-size:15px;line-height:1.6;margin-top:var(--space-3)}
+  .modal.soon:focus{outline:none}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--accent);color:var(--on-accent);padding:12px 18px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+  /* ===== PREVIEW ONLY: "Beyond the portal" background options ===== */
+  body[data-band="a"] .band{background:var(--surface)}
+  body[data-band="b"] .band{background:linear-gradient(180deg,#11425d 0%,#002233 100%)}
+  body[data-band="c"] .band{background:radial-gradient(70% 90% at 85% 0%,rgba(192,214,234,.30),transparent 60%),linear-gradient(180deg,#0d3550 0%,#002233 100%)}
+  body[data-band="d"] .band,body[data-band="e"] .band,body[data-band="f"] .band{--ink:#002233;--ink-muted:#4b6476;--line:rgba(0,34,51,.14);--line-strong:#7f97a8;--surface-overlay:rgba(0,34,51,.06);color:var(--ink);border-color:transparent}
+  body[data-band="d"] .band{background:#f6f2e8}
+  body[data-band="e"] .band{background:#c0d6ea}
+  body[data-band="f"] .band{background:linear-gradient(180deg,#f6f2e8 0%,#c0d6ea 100%)}
+  body[data-band="d"] .band .pattern .node,body[data-band="e"] .band .pattern .node,body[data-band="f"] .band .pattern .node{fill:#11425d}
+  body[data-band="d"] .band .pattern .wire,body[data-band="e"] .band .pattern .wire,body[data-band="f"] .band .pattern .wire{stroke:#11425d}
+  body[data-band="d"] .band .types button:hover .n,body[data-band="e"] .band .types button:hover .n,body[data-band="f"] .band .types button:hover .n,
+  body[data-band="d"] .band .types button.on .n,body[data-band="e"] .band .types button.on .n,body[data-band="f"] .band .types button.on .n{color:#11425d}
+  body[data-band="d"] .band .mpc-label,body[data-band="e"] .band .mpc-label,body[data-band="f"] .band .mpc-label{background:#11425d;color:#e1fcad}
+  .pv-switch{position:fixed;right:16px;bottom:16px;z-index:50;background:#f6f2e8;color:#002233;border-radius:14px;padding:10px 12px;font:500 12px/1.3 "Inter Tight",Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:300px}
+  .pv-switch b{display:block;margin-bottom:6px}
+  .pv-switch .row{display:flex;flex-wrap:wrap;gap:6px}
+  .pv-switch button{border:1px solid #c5c0c9;background:#fff;color:#002233;border-radius:999px;padding:5px 10px;font:inherit;cursor:pointer}
+  .pv-switch button[aria-pressed="true"]{background:#002233;color:#e1fcad;border-color:#002233}
+  .pv-switch small{display:block;margin-top:6px;color:#4b6476;font-weight:400}
+
+  /* ===== PREVIEW ONLY: Features section options ===== */
+  body[data-feat="a"] #features,body[data-feat="b"] #features,body[data-feat="e"] #features{--ink:#f6f2e8;--ink-muted:#a9c2d6;--line:rgba(246,242,232,.12);--line-strong:#5a7d94;--accent:#e1fcad;--accent-fill:#e1fcad;--on-accent-fill:#11425d;--focus-ring:#e1fcad}
+  body[data-feat="a"] #features{--surface:#002233;--surface-raised:#11425d;--surface-overlay:#16506f}
+  body[data-feat="b"] #features{--surface:#11425d;--surface-raised:#002233;--surface-overlay:#0d3550}
+  body[data-feat="e"] #features{--surface:#002233;--surface-overlay:#16506f}
+  body[data-feat="e"] #features .mpc-card{background:linear-gradient(180deg,#11425d 0%,#002233 100%);border-color:rgba(246,242,232,.12)}
+  body[data-feat="a"] #features .mpc-card:hover,body[data-feat="b"] #features .mpc-card:hover,body[data-feat="e"] #features .mpc-card:hover{background:var(--surface-overlay)}
+  body[data-feat="c"] #features{--surface:#c0d6ea;--surface-raised:#f6f2e8;--surface-overlay:#ece6d8;--line:rgba(0,34,51,.12)}
+  body[data-feat="d"] #features{--surface:#c5c0c9;--surface-raised:#f6f2e8;--surface-overlay:#ece6d8;--line:rgba(0,34,51,.12)}
+  body[data-feat="f"] #features{--surface-raised:#c0d6ea;--surface-overlay:#adc8e0;--line:rgba(0,34,51,.10)}
+  body[data-feat="c"] #features .mpc-card:hover,body[data-feat="d"] #features .mpc-card:hover{background:#ece6d8}
+  body[data-feat="f"] #features .mpc-card:hover{background:#adc8e0}
+  .pv-switch .grp+.grp{margin-top:10px;padding-top:10px;border-top:1px solid #c5c0c9}
+
+  /* ===== PREVIEW ONLY: How it works options ===== */
+  body[data-how="a"] #how{background:#11425d;--line:rgba(246,242,232,.14)}
+  body[data-how="b"] #how{background:linear-gradient(180deg,#11425d 0%,#002233 100%);--line:rgba(246,242,232,.14)}
+  body[data-how="c"] #how,body[data-how="d"] #how,body[data-how="f"] #how{--ink:#002233;--ink-muted:#4b6476;--line:rgba(0,34,51,.14);--accent:#11425d;--accent-fill:#11425d;--on-accent-fill:#e1fcad;--focus-ring:#11425d;color:var(--ink)}
+  body[data-how="c"] #how{background:#f6f2e8}
+  body[data-how="d"] #how{background:#c0d6ea}
+  body[data-how="f"] #how{background:#c5c0c9}
+  body[data-how="e"] #how .mpc-stats{background:linear-gradient(180deg,#11425d 0%,#0d3550 100%);border:1px solid rgba(246,242,232,.12);border-radius:16px;padding:var(--space-12) var(--space-8)}
+  body[data-how="e"] #how .mpc-stat:first-child{padding-left:var(--space-8)}
+  @media (max-width:760px){body[data-how="e"] #how .mpc-stat{padding-left:0;border-left:0}}
+
+  /* ===== PREVIEW ONLY: FAQ options ===== */
+  body[data-faq="a"] #faq{background:#11425d;--line:rgba(246,242,232,.14)}
+  body[data-faq="b"] #faq{background:linear-gradient(180deg,#11425d 0%,#002233 100%);--line:rgba(246,242,232,.14)}
+  body[data-faq="c"] #faq .faq{border-top:0;gap:12px}
+  body[data-faq="c"] #faq .faq details{background:#11425d;border:1px solid rgba(246,242,232,.12);border-radius:12px;padding:0 var(--space-6)}
+  body[data-faq="c"] #faq .faq details[open]{background:linear-gradient(180deg,#11425d 0%,#0d3550 100%)}
+  body[data-faq="d"] #faq,body[data-faq="e"] #faq{--ink:#002233;--ink-muted:#4b6476;--line:rgba(0,34,51,.14);--line-strong:#7f97a8;--accent:#11425d;--on-accent:#f6f2e8;--accent-fill:#11425d;--on-accent-fill:#e1fcad;--focus-ring:#11425d;color:var(--ink)}
+  body[data-faq="d"] #faq{background:#c0d6ea;--ink-muted:#3d5566;--line-strong:#4b6476}
+  body[data-faq="e"] #faq{background:#c5c0c9}
+  body[data-faq="f"] #faq{background:radial-gradient(60% 80% at 0% 100%,rgba(192,214,234,.22),transparent 65%),#002233}
+</style>
+</head>
+<body data-faq="d" data-how="b" data-feat="e" data-band="d">
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top" data-mpc-connections data-region="0.52" data-avoid=".hero-content .inner">
+  <div class="hero-fade"></div>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="My Property Connections home"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 599.3 149.93" aria-hidden="true" focusable="false"><circle fill="#e1fcad" cx="74.96" cy="74.96" r="74.96"/><g><path fill="#f6f2e8" d="M176.13,76.58V19.22h7.13l.79,6.18c.84-1.21,1.9-2.36,3.17-3.45,1.27-1.08,2.79-1.97,4.56-2.65,1.77-.69,3.84-1.03,6.22-1.03,3.8,0,7.14.92,10.02,2.77,2.88,1.85,5.12,4.35,6.73,7.49,1.61,3.14,2.42,6.72,2.42,10.74s-.82,7.59-2.46,10.74c-1.64,3.14-3.9,5.61-6.77,7.41-2.88,1.79-6.22,2.69-10.02,2.69-3.12,0-5.86-.62-8.24-1.86s-4.25-2.97-5.62-5.19v23.53h-7.92ZM196.65,53.21c2.43,0,4.58-.58,6.46-1.74,1.87-1.16,3.35-2.8,4.44-4.91,1.08-2.11,1.62-4.57,1.62-7.37s-.54-5.24-1.62-7.33c-1.08-2.09-2.56-3.72-4.44-4.91-1.88-1.19-4.03-1.78-6.46-1.78s-4.66.59-6.54,1.78-3.34,2.83-4.4,4.91c-1.06,2.09-1.58,4.53-1.58,7.33s.53,5.26,1.58,7.37c1.06,2.11,2.52,3.75,4.4,4.91,1.88,1.16,4.05,1.74,6.54,1.74Z"/><path fill="#f6f2e8" d="M223.27,59.15V19.22h7.13l.71,7.53c.9-1.79,2.06-3.31,3.49-4.56,1.43-1.24,3.1-2.2,5.03-2.89,1.93-.69,4.13-1.03,6.62-1.03v8.4h-2.85c-1.64,0-3.2.2-4.67.59-1.48.4-2.79,1.07-3.92,2.02-1.14.95-2.02,2.25-2.65,3.88-.63,1.64-.95,3.67-.95,6.1v19.89h-7.92Z"/><path fill="#f6f2e8" d="M267.33,60.1c-3.75,0-7.12-.87-10.1-2.61-2.99-1.74-5.34-4.19-7.05-7.33-1.72-3.14-2.58-6.77-2.58-10.89s.87-7.91,2.62-11.05c1.74-3.14,4.12-5.59,7.13-7.33s6.39-2.61,10.14-2.61,7.18.87,10.14,2.61c2.96,1.74,5.29,4.17,7.01,7.29,1.72,3.12,2.58,6.79,2.58,11.01s-.86,7.9-2.58,11.01c-1.72,3.12-4.08,5.55-7.09,7.29-3.01,1.74-6.42,2.61-10.22,2.61ZM267.33,53.29c2.17,0,4.13-.53,5.9-1.58,1.77-1.06,3.2-2.63,4.28-4.71,1.08-2.09,1.62-4.69,1.62-7.8s-.53-5.72-1.58-7.8c-1.06-2.09-2.47-3.66-4.24-4.71-1.77-1.06-3.71-1.58-5.82-1.58s-4.07.53-5.86,1.58c-1.8,1.06-3.24,2.63-4.32,4.71-1.08,2.09-1.62,4.69-1.62,7.8s.54,5.72,1.62,7.8c1.08,2.09,2.51,3.66,4.28,4.71,1.77,1.06,3.68,1.58,5.74,1.58Z"/><path fill="#f6f2e8" d="M293.39,76.58V19.22h7.13l.79,6.18c.84-1.21,1.9-2.36,3.17-3.45,1.27-1.08,2.79-1.97,4.56-2.65,1.77-.69,3.84-1.03,6.22-1.03,3.8,0,7.14.92,10.02,2.77,2.88,1.85,5.12,4.35,6.73,7.49,1.61,3.14,2.42,6.72,2.42,10.74s-.82,7.59-2.46,10.74c-1.64,3.14-3.9,5.61-6.77,7.41-2.88,1.79-6.22,2.69-10.02,2.69-3.12,0-5.86-.62-8.24-1.86s-4.25-2.97-5.62-5.19v23.53h-7.92ZM313.91,53.21c2.43,0,4.58-.58,6.46-1.74,1.87-1.16,3.35-2.8,4.44-4.91,1.08-2.11,1.62-4.57,1.62-7.37s-.54-5.24-1.62-7.33c-1.08-2.09-2.56-3.72-4.44-4.91-1.88-1.19-4.03-1.78-6.46-1.78s-4.66.59-6.54,1.78-3.34,2.83-4.4,4.91c-1.06,2.09-1.58,4.53-1.58,7.33s.53,5.26,1.58,7.37c1.06,2.11,2.52,3.75,4.4,4.91,1.88,1.16,4.05,1.74,6.54,1.74Z"/><path fill="#f6f2e8" d="M358.6,60.1c-3.8,0-7.18-.87-10.14-2.61-2.96-1.74-5.27-4.17-6.93-7.29-1.66-3.12-2.5-6.73-2.5-10.85s.83-7.91,2.5-11.05c1.66-3.14,3.97-5.6,6.93-7.37,2.96-1.77,6.39-2.65,10.3-2.65s7.26.87,10.06,2.61,4.96,4.05,6.5,6.93c1.53,2.88,2.3,6.06,2.3,9.55,0,.53-.01,1.1-.04,1.7-.03.61-.07,1.28-.12,2.02h-32.64v-5.62h24.88c-.16-3.33-1.27-5.93-3.33-7.8-2.06-1.87-4.62-2.81-7.68-2.81-2.17,0-4.15.49-5.94,1.47-1.8.98-3.24,2.4-4.32,4.28-1.08,1.88-1.62,4.24-1.62,7.09v2.22c0,2.96.54,5.45,1.62,7.49,1.08,2.03,2.52,3.57,4.32,4.6,1.79,1.03,3.75,1.54,5.86,1.54,2.54,0,4.62-.55,6.26-1.66,1.64-1.11,2.85-2.61,3.64-4.52h7.92c-.69,2.43-1.85,4.61-3.49,6.54-1.64,1.93-3.66,3.45-6.06,4.56-2.4,1.11-5.16,1.66-8.28,1.66Z"/><path fill="#f6f2e8" d="M383.24,59.15V19.22h7.13l.71,7.53c.9-1.79,2.06-3.31,3.49-4.56,1.43-1.24,3.1-2.2,5.03-2.89,1.93-.69,4.13-1.03,6.62-1.03v8.4h-2.85c-1.64,0-3.2.2-4.67.59-1.48.4-2.79,1.07-3.92,2.02-1.14.95-2.02,2.25-2.65,3.88-.63,1.64-.95,3.67-.95,6.1v19.89h-7.92Z"/><path fill="#f6f2e8" d="M429.9,59.15c-2.48,0-4.65-.4-6.5-1.19-1.85-.79-3.28-2.11-4.28-3.96-1-1.85-1.5-4.36-1.5-7.53v-20.52h-6.89v-6.73h6.89l.95-9.98h6.97v9.98h11.33v6.73h-11.33v20.6c0,2.27.48,3.82,1.43,4.64.95.82,2.59,1.23,4.91,1.23h4.6v6.73h-6.58Z"/><path fill="#f6f2e8" d="M448.6,76.58l9.75-21.87h-2.3l-15.77-35.49h8.56l12.52,29,12.6-29h8.32l-25.35,57.36h-8.32Z"/><path fill="#f6f2e8" d="M194.59,138.5c-3.86,0-7.29-.89-10.3-2.65-3.01-1.77-5.38-4.21-7.09-7.33-1.72-3.12-2.58-6.73-2.58-10.85s.86-7.83,2.58-10.97c1.72-3.14,4.08-5.6,7.09-7.37s6.44-2.65,10.3-2.65c4.86,0,8.93,1.27,12.2,3.8,3.27,2.54,5.36,5.97,6.26,10.3h-8.24c-.53-2.32-1.73-4.12-3.6-5.39-1.88-1.27-4.11-1.9-6.7-1.9-2.11,0-4.07.54-5.86,1.62-1.8,1.08-3.24,2.67-4.32,4.75-1.08,2.09-1.62,4.66-1.62,7.72,0,2.27.32,4.29.95,6.06s1.49,3.26,2.58,4.48c1.08,1.22,2.34,2.13,3.76,2.73,1.43.61,2.93.91,4.52.91,1.74,0,3.31-.28,4.71-.83s2.59-1.39,3.57-2.5c.98-1.11,1.65-2.43,2.02-3.96h8.24c-.9,4.23-2.99,7.62-6.26,10.18-3.28,2.56-7.34,3.84-12.2,3.84Z"/><path fill="#f6f2e8" d="M237.38,138.5c-3.75,0-7.12-.87-10.1-2.62-2.99-1.74-5.34-4.19-7.05-7.33-1.72-3.14-2.58-6.77-2.58-10.89s.87-7.91,2.62-11.05,4.12-5.59,7.13-7.33,6.39-2.61,10.14-2.61,7.18.87,10.14,2.61c2.96,1.74,5.29,4.17,7.01,7.29,1.72,3.12,2.58,6.79,2.58,11.01s-.86,7.9-2.58,11.01c-1.72,3.12-4.08,5.55-7.09,7.29s-6.42,2.62-10.22,2.62ZM237.38,131.68c2.17,0,4.13-.53,5.9-1.58,1.77-1.06,3.2-2.63,4.28-4.71,1.08-2.09,1.62-4.69,1.62-7.8s-.53-5.72-1.58-7.8c-1.06-2.09-2.47-3.66-4.24-4.71-1.77-1.06-3.71-1.58-5.82-1.58s-4.07.53-5.86,1.58c-1.8,1.06-3.24,2.63-4.32,4.71-1.08,2.09-1.62,4.69-1.62,7.8s.54,5.72,1.62,7.8c1.08,2.09,2.51,3.66,4.28,4.71,1.77,1.06,3.68,1.58,5.74,1.58Z"/><path fill="#f6f2e8" d="M263.44,137.55v-39.93h7.13l.47,6.81c1.27-2.38,3.06-4.26,5.39-5.66s4.99-2.1,8-2.1c3.17,0,5.89.63,8.16,1.9,2.27,1.27,4.04,3.18,5.31,5.74,1.27,2.56,1.9,5.77,1.9,9.63v23.61h-7.92v-22.82c0-3.7-.82-6.5-2.46-8.4-1.64-1.9-4.01-2.85-7.13-2.85-2.06,0-3.91.49-5.55,1.47-1.64.98-2.95,2.42-3.92,4.32-.98,1.9-1.47,4.23-1.47,6.97v21.31h-7.92Z"/><path fill="#f6f2e8" d="M306.78,137.55v-39.93h7.13l.47,6.81c1.27-2.38,3.06-4.26,5.39-5.66s4.99-2.1,8-2.1c3.17,0,5.89.63,8.16,1.9,2.27,1.27,4.04,3.18,5.31,5.74,1.27,2.56,1.9,5.77,1.9,9.63v23.61h-7.92v-22.82c0-3.7-.82-6.5-2.46-8.4-1.64-1.9-4.01-2.85-7.13-2.85-2.06,0-3.91.49-5.55,1.47-1.64.98-2.95,2.42-3.92,4.32-.98,1.9-1.47,4.23-1.47,6.97v21.31h-7.92Z"/><path fill="#f6f2e8" d="M368.18,138.5c-3.8,0-7.18-.87-10.14-2.62-2.96-1.74-5.27-4.17-6.93-7.29-1.66-3.12-2.5-6.73-2.5-10.85s.83-7.91,2.5-11.05,3.97-5.6,6.93-7.37c2.96-1.77,6.39-2.65,10.3-2.65s7.26.87,10.06,2.61,4.96,4.05,6.5,6.93c1.53,2.88,2.3,6.06,2.3,9.55,0,.53-.01,1.1-.04,1.7-.03.61-.07,1.28-.12,2.02h-32.64v-5.62h24.88c-.16-3.33-1.27-5.93-3.33-7.8-2.06-1.88-4.62-2.81-7.68-2.81-2.17,0-4.15.49-5.94,1.47-1.8.98-3.24,2.4-4.32,4.28-1.08,1.88-1.62,4.24-1.62,7.09v2.22c0,2.96.54,5.46,1.62,7.49,1.08,2.03,2.52,3.57,4.32,4.6,1.79,1.03,3.75,1.54,5.86,1.54,2.54,0,4.62-.55,6.26-1.66,1.64-1.11,2.85-2.61,3.64-4.52h7.92c-.69,2.43-1.85,4.61-3.49,6.54-1.64,1.93-3.66,3.45-6.06,4.56-2.4,1.11-5.16,1.66-8.28,1.66Z"/><path fill="#f6f2e8" d="M411.28,138.5c-3.86,0-7.29-.89-10.3-2.65-3.01-1.77-5.38-4.21-7.09-7.33-1.72-3.12-2.58-6.73-2.58-10.85s.86-7.83,2.58-10.97c1.72-3.14,4.08-5.6,7.09-7.37s6.44-2.65,10.3-2.65c4.86,0,8.93,1.27,12.2,3.8,3.27,2.54,5.36,5.97,6.26,10.3h-8.24c-.53-2.32-1.73-4.12-3.6-5.39-1.88-1.27-4.11-1.9-6.7-1.9-2.11,0-4.07.54-5.86,1.62-1.8,1.08-3.24,2.67-4.32,4.75-1.08,2.09-1.62,4.66-1.62,7.72,0,2.27.32,4.29.95,6.06s1.49,3.26,2.58,4.48c1.08,1.22,2.34,2.13,3.76,2.73,1.43.61,2.93.91,4.52.91,1.74,0,3.31-.28,4.71-.83s2.59-1.39,3.57-2.5c.98-1.11,1.65-2.43,2.02-3.96h8.24c-.9,4.23-2.99,7.62-6.26,10.18-3.28,2.56-7.34,3.84-12.2,3.84Z"/><path fill="#f6f2e8" d="M451.37,137.55c-2.48,0-4.65-.4-6.5-1.19-1.85-.79-3.28-2.11-4.28-3.96-1-1.85-1.5-4.36-1.5-7.53v-20.52h-6.89v-6.73h6.89l.95-9.98h6.97v9.98h11.33v6.73h-11.33v20.6c0,2.27.48,3.82,1.43,4.63.95.82,2.59,1.23,4.91,1.23h4.6v6.73h-6.58Z"/><path fill="#f6f2e8" d="M468.49,90.09c-1.53,0-2.79-.48-3.76-1.43-.98-.95-1.47-2.17-1.47-3.64s.49-2.6,1.47-3.53c.98-.92,2.23-1.39,3.76-1.39s2.72.46,3.72,1.39c1,.92,1.5,2.1,1.5,3.53s-.5,2.69-1.5,3.64c-1,.95-2.25,1.43-3.72,1.43ZM464.45,137.55v-39.93h7.92v39.93h-7.92Z"/><path fill="#f6f2e8" d="M498.75,138.5c-3.75,0-7.12-.87-10.1-2.62-2.99-1.74-5.34-4.19-7.05-7.33-1.72-3.14-2.58-6.77-2.58-10.89s.87-7.91,2.62-11.05,4.12-5.59,7.13-7.33,6.39-2.61,10.14-2.61,7.18.87,10.14,2.61c2.96,1.74,5.29,4.17,7.01,7.29,1.72,3.12,2.58,6.79,2.58,11.01s-.86,7.9-2.58,11.01c-1.72,3.12-4.08,5.55-7.09,7.29s-6.42,2.62-10.22,2.62ZM498.75,131.68c2.17,0,4.13-.53,5.9-1.58,1.77-1.06,3.2-2.63,4.28-4.71,1.08-2.09,1.62-4.69,1.62-7.8s-.53-5.72-1.58-7.8c-1.06-2.09-2.47-3.66-4.24-4.71-1.77-1.06-3.71-1.58-5.82-1.58s-4.07.53-5.86,1.58c-1.8,1.06-3.24,2.63-4.32,4.71-1.08,2.09-1.62,4.69-1.62,7.8s.54,5.72,1.62,7.8c1.08,2.09,2.51,3.66,4.28,4.71,1.77,1.06,3.68,1.58,5.74,1.58Z"/><path fill="#f6f2e8" d="M524.82,137.55v-39.93h7.13l.47,6.81c1.27-2.38,3.06-4.26,5.39-5.66s4.99-2.1,8-2.1c3.17,0,5.89.63,8.16,1.9,2.27,1.27,4.04,3.18,5.31,5.74,1.27,2.56,1.9,5.77,1.9,9.63v23.61h-7.92v-22.82c0-3.7-.82-6.5-2.46-8.4-1.64-1.9-4.01-2.85-7.13-2.85-2.06,0-3.91.49-5.55,1.47-1.64.98-2.95,2.42-3.92,4.32-.98,1.9-1.47,4.23-1.47,6.97v21.31h-7.92Z"/><path fill="#f6f2e8" d="M583.61,138.5c-3.38,0-6.34-.55-8.87-1.66s-4.54-2.67-6.02-4.67c-1.48-2.01-2.38-4.36-2.69-7.05h8.08c.26,1.27.78,2.43,1.54,3.49.76,1.06,1.82,1.9,3.17,2.54s2.94.95,4.79.95c1.74,0,3.18-.25,4.32-.75,1.13-.5,1.97-1.19,2.5-2.06.53-.87.79-1.81.79-2.81,0-1.48-.36-2.6-1.07-3.37-.71-.77-1.77-1.37-3.17-1.82-1.4-.45-3.08-.86-5.03-1.23-1.85-.32-3.63-.75-5.35-1.31-1.72-.55-3.25-1.25-4.59-2.1-1.35-.84-2.42-1.91-3.21-3.21-.79-1.29-1.19-2.89-1.19-4.79,0-2.27.61-4.32,1.82-6.14,1.21-1.82,2.94-3.25,5.19-4.28,2.24-1.03,4.9-1.54,7.96-1.54,4.44,0,8,1.06,10.7,3.17,2.69,2.11,4.28,5.1,4.75,8.95h-7.69c-.21-1.79-1-3.18-2.38-4.16-1.38-.98-3.2-1.47-5.47-1.47s-4.02.45-5.23,1.35c-1.22.9-1.82,2.09-1.82,3.56,0,.95.34,1.8,1.03,2.54.69.74,1.7,1.36,3.05,1.86,1.35.5,3,.96,4.95,1.39,2.8.53,5.31,1.19,7.53,1.98,2.22.79,3.99,1.96,5.31,3.49,1.32,1.53,1.98,3.72,1.98,6.58.05,2.48-.57,4.67-1.86,6.58-1.29,1.9-3.12,3.38-5.47,4.44-2.35,1.06-5.14,1.58-8.36,1.58Z"/></g><g><g transform="translate(74.96 74.96) scale(1.12) translate(-74.96 -74.96)"><path fill="#11425d" d="M66.50,94.66 66.50,67.85 61.90,63.25 54.41,63.25 54.41,94.66 43.66,94.66 43.66,67.85 39.06,63.25 31.57,63.25 31.57,94.66 20.82,94.66 20.82,52.66 42.75,52.66 53.25,63.16 53.25,52.66 65.77,52.66 77.27,64.16 77.27,94.66Z"/><path fill="#11425d" d="M90.77,111.45 90.77,100.87 109.94,100.87 114.54,96.27 114.54,94.66 93.79,94.66 82.29,83.16 82.29,52.66 93.04,52.66 93.04,79.47 97.64,84.07 114.54,84.07 114.54,52.66 125.29,52.66 125.29,99.95 113.79,111.45Z"/></g></g></svg></a>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#types">Property types</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <button class="mpc-btn mpc-btn-primary mpc-btn-sm" data-open="access">Request access</button>
+        <a class="mpc-btn mpc-btn-outline mpc-btn-sm" href="#" data-portal><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Partner login</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="inner">
+        <span class="mpc-label">Partner property portal</span>
+        <h1 class="display-xl">Every property opportunity, in one trusted place</h1>
+        <p class="body-l">House and land property portal for approved channel partners. See what's genuinely available, reserve it for your client and move them through to a signed EOI in one clear process.</p>
+        <div class="hero-actions">
+          <button class="mpc-btn mpc-btn-primary" data-open="access">Request partner access <span class="arr">→</span></button>
+          <a class="mpc-btn mpc-btn-outline" href="#how">How it works</a>
+        </div>
+        <div class="hero-by"><span>Brought to you by</span><a href="https://latituderealestate.com.au" aria-label="Latitude Real Estate"><svg class="lat-logo-sm" xmlns="http://www.w3.org/2000/svg" viewBox="116.5 116 494.5 122" role="img" aria-label="Latitude Real Estate"><g fill="currentColor">
+<path d="M 286.824219 179.90625 L 265.6875 179.90625 L 265.6875 131.871094 L 255.625 135.820312 L 255.699219 188.941406 L 289.53125 188.941406 Z M 286.824219 179.90625 "/>
+<path d="M 364.316406 188.9375 L 364.316406 141.878906 L 378.894531 141.878906 L 381.507812 132.84375 L 337.140625 132.84375 L 337.140625 141.878906 L 354.332031 141.878906 L 354.332031 188.9375 Z M 364.316406 188.9375 "/>
+<path d="M 398.941406 132.84375 L 388.957031 132.84375 L 388.957031 188.9375 L 398.941406 188.9375 Z M 398.941406 132.84375 "/>
+<path d="M 407.410156 141.878906 L 424.605469 141.878906 L 424.605469 188.9375 L 434.585938 188.9375 L 434.585938 141.878906 L 449.046875 141.832031 L 451.78125 132.84375 L 407.410156 132.84375 Z M 407.410156 141.878906 "/>
+<path d="M 493.710938 168.023438 C 493.710938 173.566406 490.695312 180.855469 481.113281 180.855469 C 471.523438 180.855469 468.515625 173.566406 468.515625 168.023438 L 468.515625 132.847656 L 458.53125 132.847656 L 458.53125 168.339844 C 458.53125 181.886719 468.277344 190.367188 481.113281 190.367188 C 493.949219 190.367188 503.691406 181.886719 503.691406 168.339844 L 503.691406 132.847656 L 493.710938 132.847656 Z M 493.710938 168.023438 "/>
+<path d="M 531.277344 179.910156 L 523.828125 179.910156 L 523.828125 141.878906 L 532.941406 141.878906 C 545.140625 141.878906 554.011719 147.265625 554.011719 160.890625 C 554.011719 174.519531 543.792969 179.910156 531.277344 179.910156 M 535.949219 132.84375 L 513.84375 132.84375 L 513.84375 188.9375 L 534.757812 188.9375 C 548.230469 188.9375 564.472656 180.066406 564.472656 160.890625 C 564.472656 141.878906 550.6875 132.84375 535.949219 132.84375 "/>
+<path d="M 580.921875 179.910156 L 580.921875 164.695312 L 603.90625 164.828125 L 606.667969 155.660156 L 580.921875 155.660156 L 580.921875 141.878906 L 605.074219 142.003906 L 608.09375 132.847656 L 570.9375 132.847656 L 570.9375 188.9375 L 609.515625 188.9375 L 609.515625 179.910156 Z M 580.921875 179.910156 "/>
+<path d="M 347.609375 189.050781 L 323.664062 133.472656 L 315.109375 133.472656 L 290.929688 189.050781 L 302 189.050781 L 310.398438 167.855469 L 319.113281 145.246094 L 331.125 176.332031 L 336.300781 189.050781 Z M 347.609375 189.050781 "/>
+<path d="M 307.992188 188.828125 L 330.417969 188.828125 L 318.777344 176.339844 Z M 307.992188 188.828125 "/>
+<path d="M 260.496094 211.222656 L 260.496094 204.191406 L 264.484375 204.191406 C 266.867188 204.191406 269.722656 204.554688 269.722656 207.636719 C 269.722656 211.003906 266.683594 211.222656 264.082031 211.222656 Z M 274.554688 207.671875 C 274.554688 201.847656 269.871094 200.234375 264.890625 200.234375 L 255.882812 200.234375 L 255.882812 226.164062 L 260.496094 226.164062 L 260.496094 215.179688 L 263.863281 215.179688 L 269.871094 226.164062 L 275.433594 226.164062 L 268.550781 214.703125 C 272.394531 214.148438 274.554688 211.40625 274.554688 207.671875 "/>
+<path d="M 281.332031 215.617188 C 281.664062 213.089844 283.273438 211.441406 285.871094 211.441406 C 288.617188 211.441406 290.300781 213.054688 290.339844 215.617188 Z M 286.496094 208.148438 C 281.1875 208.148438 276.9375 211.847656 276.9375 217.375 C 276.9375 222.90625 281.1875 226.601562 286.496094 226.601562 C 289.277344 226.601562 291.875 225.617188 293.929688 223.085938 L 290.777344 220.707031 C 289.679688 222.0625 288.25 223.085938 286.058594 223.085938 C 283.601562 223.085938 281.625 221.511719 281.332031 218.914062 L 294.734375 218.914062 L 294.734375 217.707031 C 294.734375 211.589844 291.402344 208.148438 286.496094 208.148438 "/>
+<path d="M 308.832031 219.28125 C 308.832031 221.730469 307.402344 223.304688 304.402344 223.304688 C 302.972656 223.304688 301.324219 222.609375 301.324219 221 C 301.324219 218.472656 305.5 218.289062 307.917969 218.289062 L 308.832031 218.289062 Z M 305.539062 208.144531 C 302.753906 208.144531 300.007812 208.988281 298.066406 210.964844 L 300.375 213.273438 C 301.546875 212.175781 303.230469 211.441406 305.0625 211.441406 C 307.402344 211.441406 309.085938 212.578125 309.085938 214.738281 L 309.085938 215.214844 L 307.992188 215.214844 C 303.597656 215.214844 296.929688 215.617188 296.929688 221.328125 C 296.929688 224.808594 300.082031 226.601562 303.339844 226.601562 C 305.683594 226.601562 307.734375 225.722656 308.976562 223.746094 L 309.085938 223.746094 L 309.085938 226.164062 L 313.042969 226.164062 L 313.042969 216.058594 C 313.042969 213.566406 313.042969 208.144531 305.539062 208.144531 "/>
+<path d="M 317.105469 226.164062 L 321.5 226.164062 L 321.5 198.480469 L 317.105469 198.480469 Z M 317.105469 226.164062 "/>
+<path d="M 339.484375 214.957031 L 351.382812 214.957031 L 351.382812 210.78125 L 339.484375 210.78125 L 339.484375 204.414062 L 352.042969 204.414062 L 352.042969 200.234375 L 334.867188 200.234375 L 334.867188 226.164062 L 352.703125 226.164062 L 352.703125 221.988281 L 339.484375 221.988281 Z M 339.484375 214.957031 "/>
+<path d="M 360.210938 213.527344 C 360.210938 212.210938 361.601562 211.664062 362.773438 211.664062 C 364.273438 211.664062 365.371094 212.285156 366.214844 213.457031 L 369.144531 210.816406 C 367.71875 208.878906 365.222656 208.148438 362.882812 208.148438 C 359.332031 208.148438 355.816406 209.902344 355.816406 213.820312 C 355.816406 220.527344 365.300781 217.667969 365.300781 221.292969 C 365.300781 222.683594 363.652344 223.308594 362.371094 223.308594 C 360.5 223.308594 359.332031 222.390625 358.195312 221.144531 L 355.265625 223.894531 C 357.058594 225.90625 359.40625 226.601562 362.113281 226.601562 C 365.703125 226.601562 369.691406 225.136719 369.691406 220.960938 C 369.691406 214.117188 360.210938 216.679688 360.210938 213.527344 "/>
+<path d="M 379.066406 203.496094 L 374.675781 203.496094 L 374.675781 208.585938 L 371.046875 208.585938 L 371.046875 212.320312 L 374.675781 212.320312 L 374.675781 220.378906 C 374.675781 224.515625 375.773438 226.601562 380.421875 226.601562 C 381.445312 226.601562 382.984375 226.457031 383.902344 226.019531 L 383.902344 222.316406 C 383.351562 222.722656 382.289062 222.867188 381.519531 222.867188 C 379.582031 222.867188 379.066406 221.769531 379.066406 220.011719 L 379.066406 212.320312 L 383.902344 212.320312 L 383.902344 208.585938 L 379.066406 208.585938 Z M 379.066406 203.496094 "/>
+<path d="M 397.707031 219.28125 C 397.707031 221.730469 396.277344 223.304688 393.277344 223.304688 C 391.847656 223.304688 390.199219 222.609375 390.199219 221 C 390.199219 218.472656 394.375 218.289062 396.792969 218.289062 L 397.707031 218.289062 Z M 394.410156 208.144531 C 391.628906 208.144531 388.882812 208.988281 386.941406 210.964844 L 389.25 213.273438 C 390.421875 212.175781 392.105469 211.441406 393.9375 211.441406 C 396.277344 211.441406 397.960938 212.578125 397.960938 214.738281 L 397.960938 215.214844 L 396.867188 215.214844 C 392.46875 215.214844 385.804688 215.617188 385.804688 221.328125 C 385.804688 224.808594 388.957031 226.601562 392.214844 226.601562 C 394.554688 226.601562 396.609375 225.722656 397.851562 223.746094 L 397.960938 223.746094 L 397.960938 226.164062 L 401.917969 226.164062 L 401.917969 216.058594 C 401.917969 213.566406 401.917969 208.144531 394.410156 208.144531 "/>
+<path d="M 411.144531 203.496094 L 406.75 203.496094 L 406.75 208.585938 L 403.125 208.585938 L 403.125 212.320312 L 406.75 212.320312 L 406.75 220.378906 C 406.75 224.515625 407.847656 226.601562 412.5 226.601562 C 413.527344 226.601562 415.0625 226.457031 415.976562 226.019531 L 415.976562 222.316406 C 415.429688 222.722656 414.371094 222.867188 413.601562 222.867188 C 411.660156 222.867188 411.144531 221.769531 411.144531 220.011719 L 411.144531 212.320312 L 415.976562 212.320312 L 415.976562 208.585938 L 411.144531 208.585938 Z M 411.144531 203.496094 "/>
+<path d="M 422.203125 215.617188 C 422.535156 213.089844 424.144531 211.441406 426.746094 211.441406 C 429.492188 211.441406 431.175781 213.054688 431.210938 215.617188 Z M 427.367188 208.148438 C 422.058594 208.148438 417.808594 211.847656 417.808594 217.375 C 417.808594 222.90625 422.058594 226.601562 427.367188 226.601562 C 430.148438 226.601562 432.75 225.617188 434.800781 223.085938 L 431.652344 220.707031 C 430.554688 222.0625 429.125 223.085938 426.929688 223.085938 C 424.476562 223.085938 422.5 221.511719 422.203125 218.914062 L 435.605469 218.914062 L 435.605469 217.707031 C 435.605469 211.589844 432.277344 208.148438 427.367188 208.148438 "/>
+<path d="M 133.558594 185.269531 L 184.609375 173.101562 L 184.609375 156.71875 L 139.09375 175.390625 Z M 133.558594 185.269531 "/>
+<path d="M 142.457031 169.578125 L 184.609375 150.011719 L 184.609375 136.023438 L 149.332031 157.511719 Z M 142.457031 169.578125 "/>
+<path d="M 189.09375 156.664062 L 189.09375 173.082031 L 221.605469 185.058594 L 216.167969 175.214844 Z M 189.09375 156.664062 "/>
+<path d="M 204.808594 155.339844 L 189.09375 136.367188 L 189.09375 150.097656 L 212.847656 169.507812 Z M 204.808594 155.339844 "/>
+<path d="M 230.523438 200.433594 L 225.035156 190.941406 L 189.09375 179.132812 L 189.09375 201.230469 L 230.152344 201.253906 C 220.851562 220.835938 200.886719 234.410156 177.808594 234.410156 C 154.777344 234.410156 134.84375 220.894531 125.519531 201.378906 L 184.609375 201.300781 L 184.609375 179.175781 L 130.222656 190.925781 L 125.105469 200.460938 C 121.765625 193.152344 119.890625 185.039062 119.890625 176.492188 C 119.890625 144.558594 145.875 118.578125 177.808594 118.578125 C 209.742188 118.578125 235.722656 144.558594 235.722656 176.492188 C 235.722656 185.027344 233.851562 193.132812 230.523438 200.433594 M 177.808594 116.828125 C 144.90625 116.828125 118.140625 143.59375 118.140625 176.492188 C 118.140625 209.394531 144.90625 236.160156 177.808594 236.160156 C 210.707031 236.160156 237.472656 209.394531 237.472656 176.492188 C 237.472656 143.59375 210.707031 116.828125 177.808594 116.828125 "/>
+</g></svg></a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HOW WE HELP ================= -->
+  <section id="how">
+    <div class="wrap">
+      <div class="split reveal">
+        <div class="section-head">
+          <span class="mpc-label">How it works</span>
+          <h2 class="display-l">How we help you do more deals</h2>
+        </div>
+        <div class="lede">
+          <p>Partners shouldn't have to chase price lists, wait on email replies or wonder whether a property went under contract last week. My Property Connections is a property portal that gives approved agents, advocates and advisers a single, trusted view of current opportunities, straight from the listing team.</p>
+          <p>Browse current listings, request a hold on a sale while you talk to your client, then submit their expression of interest with documents attached. Every step is tracked, so you always know where a deal is at, and so do we.</p>
+          <p><a class="mpc-btn mpc-btn-link" href="#features">See what's included <span class="arr">→</span></a></p>
+        </div>
+      </div>
+
+      <div class="mpc-stats reveal">
+        <div class="mpc-stat"><strong>3 steps</strong><span>From hold request to approval to signed EOI, all in one place</span></div>
+        <div class="mpc-stat"><strong>72 hr</strong><span>Hold period to reserve a property while your client decides</span></div>
+        <div class="mpc-stat"><strong>Live</strong><span>Availability managed by the listing team, not a spreadsheet</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features" class="theme-light">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="mpc-label">Features</span>
+        <h2 class="display-l">Everything a partner needs to close</h2>
+        <p>Built around how property deals actually move, from first enquiry to EOI.</p>
+      </div>
+      <div class="features">
+        <article class="mpc-card reveal"><span class="num">01</span><h3>Current listings and availability</h3><p>Every listing with the details that matter for its type: price, size, zoning, yield. Filter by type, suburb or status.</p></article>
+        <article class="mpc-card reveal"><span class="num">02</span><h3>Request a hold</h3><p>Reserve a property for sale in a couple of clicks. You'll see exactly when the hold is approved and when it expires.</p></article>
+        <article class="mpc-card reveal"><span class="num">03</span><h3>Submit an EOI</h3><p>Submit your client's expression of interest with their offer, deposit and documents attached and consent recorded.</p></article>
+        <article class="mpc-card reveal"><span class="num">04</span><h3>Stay notified</h3><p>Get told when a hold is approved or about to expire, and when new listings or price changes land.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROPERTY TYPES ================= -->
+  <section class="band" id="types">
+    <div class="types-motion" data-mpc-connections data-region="0" data-colour="#11425d" data-grid="rgba(0,34,51,.22)" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="mpc-label">Beyond the portal</span>
+        <h2 class="display-l">More we can help you with</h2>
+        <p>My Property Connections is built for house and land opportunities from our land and builder partners. Through Latitude Real Estate we also sell residential, commercial, land, investment and development property, so if your client needs something else, get in touch.</p>
+      </div>
+      <ul class="types reveal" id="types-list">
+        <li><button class="on"><span class="n">01</span><span class="t">House and land <span class="in-portal">In the portal</span></span><span class="meta">House and land packages from our land and builder partners</span></button></li>
+        <li><button><span class="n">02</span><span class="t">Residential sales</span><span class="meta">Established homes, townhouses and apartments</span></button></li>
+        <li><button><span class="n">03</span><span class="t">Commercial property</span><span class="meta">Retail, office and industrial property for sale</span></button></li>
+        <li><button><span class="n">04</span><span class="t">Land sales</span><span class="meta">Titled and off-the-plan lots across growth corridors</span></button></li>
+        <li><button><span class="n">05</span><span class="t">Investment sales</span><span class="meta">Tenanted assets backed by an investment memorandum</span></button></li>
+        <li><button><span class="n">06</span><span class="t">Development sales</span><span class="meta">Sites and projects with development potential</span></button></li>
+      </ul>
+      <div class="types-cta reveal"><p>Can't find what you're looking for in the portal?</p><a class="mpc-btn mpc-btn-outline" href="https://latituderealestate.com.au" data-contact>Talk to the Latitude team <span class="arr">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap split">
+      <div class="section-head reveal">
+        <span class="mpc-label">FAQ</span>
+        <h2 class="display-l">Frequently asked questions</h2>
+        <p>Straight answers for partners considering joining.</p>
+      </div>
+      <div class="faq reveal">
+        <details open><summary>Who can join My Property Connections?<span class="plus" aria-hidden="true"></span></summary><p>Licensed real estate and commercial agents, buyer's advocates, mortgage brokers and financial advisers who introduce clients to property. Every request is reviewed before access is granted.</p></details>
+        <details><summary>How does a hold work?<span class="plus" aria-hidden="true"></span></summary><p>Request a hold on any available listing. Once approved, the property is reserved for your client for 72 hours, and the listing team can extend it if your client needs more time. You'll get a reminder before it expires and can submit an EOI at any point during the hold.</p></details>
+        <details><summary>What do I need to submit an EOI?<span class="plus" aria-hidden="true"></span></summary><p>Your client's details and purchasing entity, their offer and deposit, solicitor or conveyancer details and any supporting documents. Their consent to share information is recorded with the submission.</p></details>
+        <details><summary>How current are the listings?<span class="plus" aria-hidden="true"></span></summary><p>Availability is managed directly by the listing team, and every property shows when it was last updated, so you're never quoting a price or a property that's already gone.</p></details>
+        <details><summary>How are commissions and referral fees handled?<span class="plus" aria-hidden="true"></span></summary><p>Terms are set out in your channel partner agreement for each property type. The platform records which partner introduced each client, so attribution is clear from the first hold or application.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-cta reveal">
+      <h2 class="display-l">Let's do more deals,<br>together</h2>
+      <button class="mpc-btn mpc-btn-primary" data-open="access">Request access <span class="arr">→</span></button>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Platform</h4><a href="#features">Current listings</a><a href="#features">Holds</a><a href="#features">EOIs and applications</a><a href="#features">Notifications</a></div>
+      <div><h4>Property types</h4><a href="#types">House and land</a><a href="#types">Residential sales</a><a href="#types">Commercial property</a><a href="#types">Land sales</a><a href="#types">Investment sales</a><a href="#types">Development sales</a></div>
+      <div><h4>Partners</h4><a href="#" data-open="access">Request access</a><a href="#" data-portal>Partner login</a><a href="#faq">FAQ</a></div>
+      <div><h4>Contact</h4><a href="#faq">Support</a><a href="#top">Melbourne, VIC</a></div>
+    </div>
+    <div class="by-lat"><a href="#top" aria-label="My Property Connections, back to top"><svg class="mpc-foot-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 599.3 149.93" role="img" aria-label="My Property Connections"><circle fill="#e1fcad" cx="74.96" cy="74.96" r="74.96"/><g><path fill="#f6f2e8" d="M176.13,76.58V19.22h7.13l.79,6.18c.84-1.21,1.9-2.36,3.17-3.45,1.27-1.08,2.79-1.97,4.56-2.65,1.77-.69,3.84-1.03,6.22-1.03,3.8,0,7.14.92,10.02,2.77,2.88,1.85,5.12,4.35,6.73,7.49,1.61,3.14,2.42,6.72,2.42,10.74s-.82,7.59-2.46,10.74c-1.64,3.14-3.9,5.61-6.77,7.41-2.88,1.79-6.22,2.69-10.02,2.69-3.12,0-5.86-.62-8.24-1.86s-4.25-2.97-5.62-5.19v23.53h-7.92ZM196.65,53.21c2.43,0,4.58-.58,6.46-1.74,1.87-1.16,3.35-2.8,4.44-4.91,1.08-2.11,1.62-4.57,1.62-7.37s-.54-5.24-1.62-7.33c-1.08-2.09-2.56-3.72-4.44-4.91-1.88-1.19-4.03-1.78-6.46-1.78s-4.66.59-6.54,1.78-3.34,2.83-4.4,4.91c-1.06,2.09-1.58,4.53-1.58,7.33s.53,5.26,1.58,7.37c1.06,2.11,2.52,3.75,4.4,4.91,1.88,1.16,4.05,1.74,6.54,1.74Z"/><path fill="#f6f2e8" d="M223.27,59.15V19.22h7.13l.71,7.53c.9-1.79,2.06-3.31,3.49-4.56,1.43-1.24,3.1-2.2,5.03-2.89,1.93-.69,4.13-1.03,6.62-1.03v8.4h-2.85c-1.64,0-3.2.2-4.67.59-1.48.4-2.79,1.07-3.92,2.02-1.14.95-2.02,2.25-2.65,3.88-.63,1.64-.95,3.67-.95,6.1v19.89h-7.92Z"/><path fill="#f6f2e8" d="M267.33,60.1c-3.75,0-7.12-.87-10.1-2.61-2.99-1.74-5.34-4.19-7.05-7.33-1.72-3.14-2.58-6.77-2.58-10.89s.87-7.91,2.62-11.05c1.74-3.14,4.12-5.59,7.13-7.33s6.39-2.61,10.14-2.61,7.18.87,10.14,2.61c2.96,1.74,5.29,4.17,7.01,7.29,1.72,3.12,2.58,6.79,2.58,11.01s-.86,7.9-2.58,11.01c-1.72,3.12-4.08,5.55-7.09,7.29-3.01,1.74-6.42,2.61-10.22,2.61ZM267.33,53.29c2.17,0,4.13-.53,5.9-1.58,1.77-1.06,3.2-2.63,4.28-4.71,1.08-2.09,1.62-4.69,1.62-7.8s-.53-5.72-1.58-7.8c-1.06-2.09-2.47-3.66-4.24-4.71-1.77-1.06-3.71-1.58-5.82-1.58s-4.07.53-5.86,1.58c-1.8,1.06-3.24,2.63-4.32,4.71-1.08,2.09-1.62,4.69-1.62,7.8s.54,5.72,1.62,7.8c1.08,2.09,2.51,3.66,4.28,4.71,1.77,1.06,3.68,1.58,5.74,1.58Z"/><path fill="#f6f2e8" d="M293.39,76.58V19.22h7.13l.79,6.18c.84-1.21,1.9-2.36,3.17-3.45,1.27-1.08,2.79-1.97,4.56-2.65,1.77-.69,3.84-1.03,6.22-1.03,3.8,0,7.14.92,10.02,2.77,2.88,1.85,5.12,4.35,6.73,7.49,1.61,3.14,2.42,6.72,2.42,10.74s-.82,7.59-2.46,10.74c-1.64,3.14-3.9,5.61-6.77,7.41-2.88,1.79-6.22,2.69-10.02,2.69-3.12,0-5.86-.62-8.24-1.86s-4.25-2.97-5.62-5.19v23.53h-7.92ZM313.91,53.21c2.43,0,4.58-.58,6.46-1.74,1.87-1.16,3.35-2.8,4.44-4.91,1.08-2.11,1.62-4.57,1.62-7.37s-.54-5.24-1.62-7.33c-1.08-2.09-2.56-3.72-4.44-4.91-1.88-1.19-4.03-1.78-6.46-1.78s-4.66.59-6.54,1.78-3.34,2.83-4.4,4.91c-1.06,2.09-1.58,4.53-1.58,7.33s.53,5.26,1.58,7.37c1.06,2.11,2.52,3.75,4.4,4.91,1.88,1.16,4.05,1.74,6.54,1.74Z"/><path fill="#f6f2e8" d="M358.6,60.1c-3.8,0-7.18-.87-10.14-2.61-2.96-1.74-5.27-4.17-6.93-7.29-1.66-3.12-2.5-6.73-2.5-10.85s.83-7.91,2.5-11.05c1.66-3.14,3.97-5.6,6.93-7.37,2.96-1.77,6.39-2.65,10.3-2.65s7.26.87,10.06,2.61,4.96,4.05,6.5,6.93c1.53,2.88,2.3,6.06,2.3,9.55,0,.53-.01,1.1-.04,1.7-.03.61-.07,1.28-.12,2.02h-32.64v-5.62h24.88c-.16-3.33-1.27-5.93-3.33-7.8-2.06-1.87-4.62-2.81-7.68-2.81-2.17,0-4.15.49-5.94,1.47-1.8.98-3.24,2.4-4.32,4.28-1.08,1.88-1.62,4.24-1.62,7.09v2.22c0,2.96.54,5.45,1.62,7.49,1.08,2.03,2.52,3.57,4.32,4.6,1.79,1.03,3.75,1.54,5.86,1.54,2.54,0,4.62-.55,6.26-1.66,1.64-1.11,2.85-2.61,3.64-4.52h7.92c-.69,2.43-1.85,4.61-3.49,6.54-1.64,1.93-3.66,3.45-6.06,4.56-2.4,1.11-5.16,1.66-8.28,1.66Z"/><path fill="#f6f2e8" d="M383.24,59.15V19.22h7.13l.71,7.53c.9-1.79,2.06-3.31,3.49-4.56,1.43-1.24,3.1-2.2,5.03-2.89,1.93-.69,4.13-1.03,6.62-1.03v8.4h-2.85c-1.64,0-3.2.2-4.67.59-1.48.4-2.79,1.07-3.92,2.02-1.14.95-2.02,2.25-2.65,3.88-.63,1.64-.95,3.67-.95,6.1v19.89h-7.92Z"/><path fill="#f6f2e8" d="M429.9,59.15c-2.48,0-4.65-.4-6.5-1.19-1.85-.79-3.28-2.11-4.28-3.96-1-1.85-1.5-4.36-1.5-7.53v-20.52h-6.89v-6.73h6.89l.95-9.98h6.97v9.98h11.33v6.73h-11.33v20.6c0,2.27.48,3.82,1.43,4.64.95.82,2.59,1.23,4.91,1.23h4.6v6.73h-6.58Z"/><path fill="#f6f2e8" d="M448.6,76.58l9.75-21.87h-2.3l-15.77-35.49h8.56l12.52,29,12.6-29h8.32l-25.35,57.36h-8.32Z"/><path fill="#f6f2e8" d="M194.59,138.5c-3.86,0-7.29-.89-10.3-2.65-3.01-1.77-5.38-4.21-7.09-7.33-1.72-3.12-2.58-6.73-2.58-10.85s.86-7.83,2.58-10.97c1.72-3.14,4.08-5.6,7.09-7.37s6.44-2.65,10.3-2.65c4.86,0,8.93,1.27,12.2,3.8,3.27,2.54,5.36,5.97,6.26,10.3h-8.24c-.53-2.32-1.73-4.12-3.6-5.39-1.88-1.27-4.11-1.9-6.7-1.9-2.11,0-4.07.54-5.86,1.62-1.8,1.08-3.24,2.67-4.32,4.75-1.08,2.09-1.62,4.66-1.62,7.72,0,2.27.32,4.29.95,6.06s1.49,3.26,2.58,4.48c1.08,1.22,2.34,2.13,3.76,2.73,1.43.61,2.93.91,4.52.91,1.74,0,3.31-.28,4.71-.83s2.59-1.39,3.57-2.5c.98-1.11,1.65-2.43,2.02-3.96h8.24c-.9,4.23-2.99,7.62-6.26,10.18-3.28,2.56-7.34,3.84-12.2,3.84Z"/><path fill="#f6f2e8" d="M237.38,138.5c-3.75,0-7.12-.87-10.1-2.62-2.99-1.74-5.34-4.19-7.05-7.33-1.72-3.14-2.58-6.77-2.58-10.89s.87-7.91,2.62-11.05,4.12-5.59,7.13-7.33,6.39-2.61,10.14-2.61,7.18.87,10.14,2.61c2.96,1.74,5.29,4.17,7.01,7.29,1.72,3.12,2.58,6.79,2.58,11.01s-.86,7.9-2.58,11.01c-1.72,3.12-4.08,5.55-7.09,7.29s-6.42,2.62-10.22,2.62ZM237.38,131.68c2.17,0,4.13-.53,5.9-1.58,1.77-1.06,3.2-2.63,4.28-4.71,1.08-2.09,1.62-4.69,1.62-7.8s-.53-5.72-1.58-7.8c-1.06-2.09-2.47-3.66-4.24-4.71-1.77-1.06-3.71-1.58-5.82-1.58s-4.07.53-5.86,1.58c-1.8,1.06-3.24,2.63-4.32,4.71-1.08,2.09-1.62,4.69-1.62,7.8s.54,5.72,1.62,7.8c1.08,2.09,2.51,3.66,4.28,4.71,1.77,1.06,3.68,1.58,5.74,1.58Z"/><path fill="#f6f2e8" d="M263.44,137.55v-39.93h7.13l.47,6.81c1.27-2.38,3.06-4.26,5.39-5.66s4.99-2.1,8-2.1c3.17,0,5.89.63,8.16,1.9,2.27,1.27,4.04,3.18,5.31,5.74,1.27,2.56,1.9,5.77,1.9,9.63v23.61h-7.92v-22.82c0-3.7-.82-6.5-2.46-8.4-1.64-1.9-4.01-2.85-7.13-2.85-2.06,0-3.91.49-5.55,1.47-1.64.98-2.95,2.42-3.92,4.32-.98,1.9-1.47,4.23-1.47,6.97v21.31h-7.92Z"/><path fill="#f6f2e8" d="M306.78,137.55v-39.93h7.13l.47,6.81c1.27-2.38,3.06-4.26,5.39-5.66s4.99-2.1,8-2.1c3.17,0,5.89.63,8.16,1.9,2.27,1.27,4.04,3.18,5.31,5.74,1.27,2.56,1.9,5.77,1.9,9.63v23.61h-7.92v-22.82c0-3.7-.82-6.5-2.46-8.4-1.64-1.9-4.01-2.85-7.13-2.85-2.06,0-3.91.49-5.55,1.47-1.64.98-2.95,2.42-3.92,4.32-.98,1.9-1.47,4.23-1.47,6.97v21.31h-7.92Z"/><path fill="#f6f2e8" d="M368.18,138.5c-3.8,0-7.18-.87-10.14-2.62-2.96-1.74-5.27-4.17-6.93-7.29-1.66-3.12-2.5-6.73-2.5-10.85s.83-7.91,2.5-11.05,3.97-5.6,6.93-7.37c2.96-1.77,6.39-2.65,10.3-2.65s7.26.87,10.06,2.61,4.96,4.05,6.5,6.93c1.53,2.88,2.3,6.06,2.3,9.55,0,.53-.01,1.1-.04,1.7-.03.61-.07,1.28-.12,2.02h-32.64v-5.62h24.88c-.16-3.33-1.27-5.93-3.33-7.8-2.06-1.88-4.62-2.81-7.68-2.81-2.17,0-4.15.49-5.94,1.47-1.8.98-3.24,2.4-4.32,4.28-1.08,1.88-1.62,4.24-1.62,7.09v2.22c0,2.96.54,5.46,1.62,7.49,1.08,2.03,2.52,3.57,4.32,4.6,1.79,1.03,3.75,1.54,5.86,1.54,2.54,0,4.62-.55,6.26-1.66,1.64-1.11,2.85-2.61,3.64-4.52h7.92c-.69,2.43-1.85,4.61-3.49,6.54-1.64,1.93-3.66,3.45-6.06,4.56-2.4,1.11-5.16,1.66-8.28,1.66Z"/><path fill="#f6f2e8" d="M411.28,138.5c-3.86,0-7.29-.89-10.3-2.65-3.01-1.77-5.38-4.21-7.09-7.33-1.72-3.12-2.58-6.73-2.58-10.85s.86-7.83,2.58-10.97c1.72-3.14,4.08-5.6,7.09-7.37s6.44-2.65,10.3-2.65c4.86,0,8.93,1.27,12.2,3.8,3.27,2.54,5.36,5.97,6.26,10.3h-8.24c-.53-2.32-1.73-4.12-3.6-5.39-1.88-1.27-4.11-1.9-6.7-1.9-2.11,0-4.07.54-5.86,1.62-1.8,1.08-3.24,2.67-4.32,4.75-1.08,2.09-1.62,4.66-1.62,7.72,0,2.27.32,4.29.95,6.06s1.49,3.26,2.58,4.48c1.08,1.22,2.34,2.13,3.76,2.73,1.43.61,2.93.91,4.52.91,1.74,0,3.31-.28,4.71-.83s2.59-1.39,3.57-2.5c.98-1.11,1.65-2.43,2.02-3.96h8.24c-.9,4.23-2.99,7.62-6.26,10.18-3.28,2.56-7.34,3.84-12.2,3.84Z"/><path fill="#f6f2e8" d="M451.37,137.55c-2.48,0-4.65-.4-6.5-1.19-1.85-.79-3.28-2.11-4.28-3.96-1-1.85-1.5-4.36-1.5-7.53v-20.52h-6.89v-6.73h6.89l.95-9.98h6.97v9.98h11.33v6.73h-11.33v20.6c0,2.27.48,3.82,1.43,4.63.95.82,2.59,1.23,4.91,1.23h4.6v6.73h-6.58Z"/><path fill="#f6f2e8" d="M468.49,90.09c-1.53,0-2.79-.48-3.76-1.43-.98-.95-1.47-2.17-1.47-3.64s.49-2.6,1.47-3.53c.98-.92,2.23-1.39,3.76-1.39s2.72.46,3.72,1.39c1,.92,1.5,2.1,1.5,3.53s-.5,2.69-1.5,3.64c-1,.95-2.25,1.43-3.72,1.43ZM464.45,137.55v-39.93h7.92v39.93h-7.92Z"/><path fill="#f6f2e8" d="M498.75,138.5c-3.75,0-7.12-.87-10.1-2.62-2.99-1.74-5.34-4.19-7.05-7.33-1.72-3.14-2.58-6.77-2.58-10.89s.87-7.91,2.62-11.05,4.12-5.59,7.13-7.33,6.39-2.61,10.14-2.61,7.18.87,10.14,2.61c2.96,1.74,5.29,4.17,7.01,7.29,1.72,3.12,2.58,6.79,2.58,11.01s-.86,7.9-2.58,11.01c-1.72,3.12-4.08,5.55-7.09,7.29s-6.42,2.62-10.22,2.62ZM498.75,131.68c2.17,0,4.13-.53,5.9-1.58,1.77-1.06,3.2-2.63,4.28-4.71,1.08-2.09,1.62-4.69,1.62-7.8s-.53-5.72-1.58-7.8c-1.06-2.09-2.47-3.66-4.24-4.71-1.77-1.06-3.71-1.58-5.82-1.58s-4.07.53-5.86,1.58c-1.8,1.06-3.24,2.63-4.32,4.71-1.08,2.09-1.62,4.69-1.62,7.8s.54,5.72,1.62,7.8c1.08,2.09,2.51,3.66,4.28,4.71,1.77,1.06,3.68,1.58,5.74,1.58Z"/><path fill="#f6f2e8" d="M524.82,137.55v-39.93h7.13l.47,6.81c1.27-2.38,3.06-4.26,5.39-5.66s4.99-2.1,8-2.1c3.17,0,5.89.63,8.16,1.9,2.27,1.27,4.04,3.18,5.31,5.74,1.27,2.56,1.9,5.77,1.9,9.63v23.61h-7.92v-22.82c0-3.7-.82-6.5-2.46-8.4-1.64-1.9-4.01-2.85-7.13-2.85-2.06,0-3.91.49-5.55,1.47-1.64.98-2.95,2.42-3.92,4.32-.98,1.9-1.47,4.23-1.47,6.97v21.31h-7.92Z"/><path fill="#f6f2e8" d="M583.61,138.5c-3.38,0-6.34-.55-8.87-1.66s-4.54-2.67-6.02-4.67c-1.48-2.01-2.38-4.36-2.69-7.05h8.08c.26,1.27.78,2.43,1.54,3.49.76,1.06,1.82,1.9,3.17,2.54s2.94.95,4.79.95c1.74,0,3.18-.25,4.32-.75,1.13-.5,1.97-1.19,2.5-2.06.53-.87.79-1.81.79-2.81,0-1.48-.36-2.6-1.07-3.37-.71-.77-1.77-1.37-3.17-1.82-1.4-.45-3.08-.86-5.03-1.23-1.85-.32-3.63-.75-5.35-1.31-1.72-.55-3.25-1.25-4.59-2.1-1.35-.84-2.42-1.91-3.21-3.21-.79-1.29-1.19-2.89-1.19-4.79,0-2.27.61-4.32,1.82-6.14,1.21-1.82,2.94-3.25,5.19-4.28,2.24-1.03,4.9-1.54,7.96-1.54,4.44,0,8,1.06,10.7,3.17,2.69,2.11,4.28,5.1,4.75,8.95h-7.69c-.21-1.79-1-3.18-2.38-4.16-1.38-.98-3.2-1.47-5.47-1.47s-4.02.45-5.23,1.35c-1.22.9-1.82,2.09-1.82,3.56,0,.95.34,1.8,1.03,2.54.69.74,1.7,1.36,3.05,1.86,1.35.5,3,.96,4.95,1.39,2.8.53,5.31,1.19,7.53,1.98,2.22.79,3.99,1.96,5.31,3.49,1.32,1.53,1.98,3.72,1.98,6.58.05,2.48-.57,4.67-1.86,6.58-1.29,1.9-3.12,3.38-5.47,4.44-2.35,1.06-5.14,1.58-8.36,1.58Z"/></g><g><g transform="translate(74.96 74.96) scale(1.12) translate(-74.96 -74.96)"><path fill="#11425d" d="M66.50,94.66 66.50,67.85 61.90,63.25 54.41,63.25 54.41,94.66 43.66,94.66 43.66,67.85 39.06,63.25 31.57,63.25 31.57,94.66 20.82,94.66 20.82,52.66 42.75,52.66 53.25,63.16 53.25,52.66 65.77,52.66 77.27,64.16 77.27,94.66Z"/><path fill="#11425d" d="M90.77,111.45 90.77,100.87 109.94,100.87 114.54,96.27 114.54,94.66 93.79,94.66 82.29,83.16 82.29,52.66 93.04,52.66 93.04,79.47 97.64,84.07 114.54,84.07 114.54,52.66 125.29,52.66 125.29,99.95 113.79,111.45Z"/></g></g></svg></a><span>Brought to you by</span><a href="https://latituderealestate.com.au" aria-label="Latitude Real Estate"><svg class="lat-logo" xmlns="http://www.w3.org/2000/svg" viewBox="116.5 116 494.5 122" role="img" aria-label="Latitude Real Estate"><g fill="currentColor">
+<path d="M 286.824219 179.90625 L 265.6875 179.90625 L 265.6875 131.871094 L 255.625 135.820312 L 255.699219 188.941406 L 289.53125 188.941406 Z M 286.824219 179.90625 "/>
+<path d="M 364.316406 188.9375 L 364.316406 141.878906 L 378.894531 141.878906 L 381.507812 132.84375 L 337.140625 132.84375 L 337.140625 141.878906 L 354.332031 141.878906 L 354.332031 188.9375 Z M 364.316406 188.9375 "/>
+<path d="M 398.941406 132.84375 L 388.957031 132.84375 L 388.957031 188.9375 L 398.941406 188.9375 Z M 398.941406 132.84375 "/>
+<path d="M 407.410156 141.878906 L 424.605469 141.878906 L 424.605469 188.9375 L 434.585938 188.9375 L 434.585938 141.878906 L 449.046875 141.832031 L 451.78125 132.84375 L 407.410156 132.84375 Z M 407.410156 141.878906 "/>
+<path d="M 493.710938 168.023438 C 493.710938 173.566406 490.695312 180.855469 481.113281 180.855469 C 471.523438 180.855469 468.515625 173.566406 468.515625 168.023438 L 468.515625 132.847656 L 458.53125 132.847656 L 458.53125 168.339844 C 458.53125 181.886719 468.277344 190.367188 481.113281 190.367188 C 493.949219 190.367188 503.691406 181.886719 503.691406 168.339844 L 503.691406 132.847656 L 493.710938 132.847656 Z M 493.710938 168.023438 "/>
+<path d="M 531.277344 179.910156 L 523.828125 179.910156 L 523.828125 141.878906 L 532.941406 141.878906 C 545.140625 141.878906 554.011719 147.265625 554.011719 160.890625 C 554.011719 174.519531 543.792969 179.910156 531.277344 179.910156 M 535.949219 132.84375 L 513.84375 132.84375 L 513.84375 188.9375 L 534.757812 188.9375 C 548.230469 188.9375 564.472656 180.066406 564.472656 160.890625 C 564.472656 141.878906 550.6875 132.84375 535.949219 132.84375 "/>
+<path d="M 580.921875 179.910156 L 580.921875 164.695312 L 603.90625 164.828125 L 606.667969 155.660156 L 580.921875 155.660156 L 580.921875 141.878906 L 605.074219 142.003906 L 608.09375 132.847656 L 570.9375 132.847656 L 570.9375 188.9375 L 609.515625 188.9375 L 609.515625 179.910156 Z M 580.921875 179.910156 "/>
+<path d="M 347.609375 189.050781 L 323.664062 133.472656 L 315.109375 133.472656 L 290.929688 189.050781 L 302 189.050781 L 310.398438 167.855469 L 319.113281 145.246094 L 331.125 176.332031 L 336.300781 189.050781 Z M 347.609375 189.050781 "/>
+<path d="M 307.992188 188.828125 L 330.417969 188.828125 L 318.777344 176.339844 Z M 307.992188 188.828125 "/>
+<path d="M 260.496094 211.222656 L 260.496094 204.191406 L 264.484375 204.191406 C 266.867188 204.191406 269.722656 204.554688 269.722656 207.636719 C 269.722656 211.003906 266.683594 211.222656 264.082031 211.222656 Z M 274.554688 207.671875 C 274.554688 201.847656 269.871094 200.234375 264.890625 200.234375 L 255.882812 200.234375 L 255.882812 226.164062 L 260.496094 226.164062 L 260.496094 215.179688 L 263.863281 215.179688 L 269.871094 226.164062 L 275.433594 226.164062 L 268.550781 214.703125 C 272.394531 214.148438 274.554688 211.40625 274.554688 207.671875 "/>
+<path d="M 281.332031 215.617188 C 281.664062 213.089844 283.273438 211.441406 285.871094 211.441406 C 288.617188 211.441406 290.300781 213.054688 290.339844 215.617188 Z M 286.496094 208.148438 C 281.1875 208.148438 276.9375 211.847656 276.9375 217.375 C 276.9375 222.90625 281.1875 226.601562 286.496094 226.601562 C 289.277344 226.601562 291.875 225.617188 293.929688 223.085938 L 290.777344 220.707031 C 289.679688 222.0625 288.25 223.085938 286.058594 223.085938 C 283.601562 223.085938 281.625 221.511719 281.332031 218.914062 L 294.734375 218.914062 L 294.734375 217.707031 C 294.734375 211.589844 291.402344 208.148438 286.496094 208.148438 "/>
+<path d="M 308.832031 219.28125 C 308.832031 221.730469 307.402344 223.304688 304.402344 223.304688 C 302.972656 223.304688 301.324219 222.609375 301.324219 221 C 301.324219 218.472656 305.5 218.289062 307.917969 218.289062 L 308.832031 218.289062 Z M 305.539062 208.144531 C 302.753906 208.144531 300.007812 208.988281 298.066406 210.964844 L 300.375 213.273438 C 301.546875 212.175781 303.230469 211.441406 305.0625 211.441406 C 307.402344 211.441406 309.085938 212.578125 309.085938 214.738281 L 309.085938 215.214844 L 307.992188 215.214844 C 303.597656 215.214844 296.929688 215.617188 296.929688 221.328125 C 296.929688 224.808594 300.082031 226.601562 303.339844 226.601562 C 305.683594 226.601562 307.734375 225.722656 308.976562 223.746094 L 309.085938 223.746094 L 309.085938 226.164062 L 313.042969 226.164062 L 313.042969 216.058594 C 313.042969 213.566406 313.042969 208.144531 305.539062 208.144531 "/>
+<path d="M 317.105469 226.164062 L 321.5 226.164062 L 321.5 198.480469 L 317.105469 198.480469 Z M 317.105469 226.164062 "/>
+<path d="M 339.484375 214.957031 L 351.382812 214.957031 L 351.382812 210.78125 L 339.484375 210.78125 L 339.484375 204.414062 L 352.042969 204.414062 L 352.042969 200.234375 L 334.867188 200.234375 L 334.867188 226.164062 L 352.703125 226.164062 L 352.703125 221.988281 L 339.484375 221.988281 Z M 339.484375 214.957031 "/>
+<path d="M 360.210938 213.527344 C 360.210938 212.210938 361.601562 211.664062 362.773438 211.664062 C 364.273438 211.664062 365.371094 212.285156 366.214844 213.457031 L 369.144531 210.816406 C 367.71875 208.878906 365.222656 208.148438 362.882812 208.148438 C 359.332031 208.148438 355.816406 209.902344 355.816406 213.820312 C 355.816406 220.527344 365.300781 217.667969 365.300781 221.292969 C 365.300781 222.683594 363.652344 223.308594 362.371094 223.308594 C 360.5 223.308594 359.332031 222.390625 358.195312 221.144531 L 355.265625 223.894531 C 357.058594 225.90625 359.40625 226.601562 362.113281 226.601562 C 365.703125 226.601562 369.691406 225.136719 369.691406 220.960938 C 369.691406 214.117188 360.210938 216.679688 360.210938 213.527344 "/>
+<path d="M 379.066406 203.496094 L 374.675781 203.496094 L 374.675781 208.585938 L 371.046875 208.585938 L 371.046875 212.320312 L 374.675781 212.320312 L 374.675781 220.378906 C 374.675781 224.515625 375.773438 226.601562 380.421875 226.601562 C 381.445312 226.601562 382.984375 226.457031 383.902344 226.019531 L 383.902344 222.316406 C 383.351562 222.722656 382.289062 222.867188 381.519531 222.867188 C 379.582031 222.867188 379.066406 221.769531 379.066406 220.011719 L 379.066406 212.320312 L 383.902344 212.320312 L 383.902344 208.585938 L 379.066406 208.585938 Z M 379.066406 203.496094 "/>
+<path d="M 397.707031 219.28125 C 397.707031 221.730469 396.277344 223.304688 393.277344 223.304688 C 391.847656 223.304688 390.199219 222.609375 390.199219 221 C 390.199219 218.472656 394.375 218.289062 396.792969 218.289062 L 397.707031 218.289062 Z M 394.410156 208.144531 C 391.628906 208.144531 388.882812 208.988281 386.941406 210.964844 L 389.25 213.273438 C 390.421875 212.175781 392.105469 211.441406 393.9375 211.441406 C 396.277344 211.441406 397.960938 212.578125 397.960938 214.738281 L 397.960938 215.214844 L 396.867188 215.214844 C 392.46875 215.214844 385.804688 215.617188 385.804688 221.328125 C 385.804688 224.808594 388.957031 226.601562 392.214844 226.601562 C 394.554688 226.601562 396.609375 225.722656 397.851562 223.746094 L 397.960938 223.746094 L 397.960938 226.164062 L 401.917969 226.164062 L 401.917969 216.058594 C 401.917969 213.566406 401.917969 208.144531 394.410156 208.144531 "/>
+<path d="M 411.144531 203.496094 L 406.75 203.496094 L 406.75 208.585938 L 403.125 208.585938 L 403.125 212.320312 L 406.75 212.320312 L 406.75 220.378906 C 406.75 224.515625 407.847656 226.601562 412.5 226.601562 C 413.527344 226.601562 415.0625 226.457031 415.976562 226.019531 L 415.976562 222.316406 C 415.429688 222.722656 414.371094 222.867188 413.601562 222.867188 C 411.660156 222.867188 411.144531 221.769531 411.144531 220.011719 L 411.144531 212.320312 L 415.976562 212.320312 L 415.976562 208.585938 L 411.144531 208.585938 Z M 411.144531 203.496094 "/>
+<path d="M 422.203125 215.617188 C 422.535156 213.089844 424.144531 211.441406 426.746094 211.441406 C 429.492188 211.441406 431.175781 213.054688 431.210938 215.617188 Z M 427.367188 208.148438 C 422.058594 208.148438 417.808594 211.847656 417.808594 217.375 C 417.808594 222.90625 422.058594 226.601562 427.367188 226.601562 C 430.148438 226.601562 432.75 225.617188 434.800781 223.085938 L 431.652344 220.707031 C 430.554688 222.0625 429.125 223.085938 426.929688 223.085938 C 424.476562 223.085938 422.5 221.511719 422.203125 218.914062 L 435.605469 218.914062 L 435.605469 217.707031 C 435.605469 211.589844 432.277344 208.148438 427.367188 208.148438 "/>
+<path d="M 133.558594 185.269531 L 184.609375 173.101562 L 184.609375 156.71875 L 139.09375 175.390625 Z M 133.558594 185.269531 "/>
+<path d="M 142.457031 169.578125 L 184.609375 150.011719 L 184.609375 136.023438 L 149.332031 157.511719 Z M 142.457031 169.578125 "/>
+<path d="M 189.09375 156.664062 L 189.09375 173.082031 L 221.605469 185.058594 L 216.167969 175.214844 Z M 189.09375 156.664062 "/>
+<path d="M 204.808594 155.339844 L 189.09375 136.367188 L 189.09375 150.097656 L 212.847656 169.507812 Z M 204.808594 155.339844 "/>
+<path d="M 230.523438 200.433594 L 225.035156 190.941406 L 189.09375 179.132812 L 189.09375 201.230469 L 230.152344 201.253906 C 220.851562 220.835938 200.886719 234.410156 177.808594 234.410156 C 154.777344 234.410156 134.84375 220.894531 125.519531 201.378906 L 184.609375 201.300781 L 184.609375 179.175781 L 130.222656 190.925781 L 125.105469 200.460938 C 121.765625 193.152344 119.890625 185.039062 119.890625 176.492188 C 119.890625 144.558594 145.875 118.578125 177.808594 118.578125 C 209.742188 118.578125 235.722656 144.558594 235.722656 176.492188 C 235.722656 185.027344 233.851562 193.132812 230.523438 200.433594 M 177.808594 116.828125 C 144.90625 116.828125 118.140625 143.59375 118.140625 176.492188 C 118.140625 209.394531 144.90625 236.160156 177.808594 236.160156 C 210.707031 236.160156 237.472656 209.394531 237.472656 176.492188 C 237.472656 143.59375 210.707031 116.828125 177.808594 116.828125 "/>
+</g></svg></a></div>
+    <div class="foot-legal"><span>© 2026 My Property Connections</span><span><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></span></div>
+  </div>
+</footer>
+
+<div id="layer"></div>
+
+<script>
+/* ===== Page behaviour ===== */
+(function(){
+  var PORTAL_URL = 'https://portal.mypropertyconnections.com.au/login';
+
+  // Partner login links
+  document.querySelectorAll('[data-portal]').forEach(function(a){ a.href = PORTAL_URL; });
+
+  // Property types: one open at a time
+  var list = document.getElementById('types-list');
+  list.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    list.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); x.setAttribute('aria-expanded', x===b); });
+  });
+  list.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-expanded', x.classList.contains('on')); });
+
+
+  // Scroll reveal
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.15});
+    els.forEach(function(el,i){ el.style.transitionDelay = (el.classList.contains('mpc-card') ? (Array.prototype.indexOf.call(el.parentNode.children,el)*80) : 0)+'ms'; io.observe(el); });
+  } else els.forEach(function(el){ el.classList.add('in'); });
+
+  // Request access modal
+  var layer = document.getElementById('layer'), lastFocus=null;
+  function close(){ layer.innerHTML=''; document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+  function toast(msg){ var t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=msg; document.body.appendChild(t); setTimeout(function(){t.remove();},3600); }
+  function openSoon(kind){
+    lastFocus = document.activeElement;
+    var login = kind === 'login';
+    layer.innerHTML = '<div class="scrim"><div class="modal theme-light soon" role="dialog" aria-modal="true" aria-labelledby="soon-h" tabindex="-1">'+
+      '<button type="button" class="x" data-close aria-label="Close">×</button>'+
+      '<span class="mpc-label">Coming soon</span>'+
+      '<h3 id="soon-h">'+(login ? 'The partner portal opens soon' : 'Partner access opens soon')+'</h3>'+
+      '<p class="note">'+(login
+        ? 'We\'re putting the finishing touches on the portal. Approved partners will get their login details by email when it opens.'
+        : 'We\'re putting the finishing touches on the portal and will open partner requests shortly. In the meantime, the Latitude team is happy to help with house and land for your clients.')+'</p>'+
+      '<div class="modal-actions"><button type="button" class="mpc-btn mpc-btn-outline" data-close>Close</button><a class="mpc-btn mpc-btn-primary" href="https://latituderealestate.com.au" data-contact>Talk to the Latitude team <span class="arr">→</span></a></div>'+
+      '</div></div>';
+    document.body.style.overflow='hidden';
+    layer.querySelector('.scrim').addEventListener('click', function(e){ if(e.target.classList.contains('scrim')) close(); });
+    layer.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', close); });
+    layer.querySelector('.modal').focus();
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('[data-open="access"]'); if(b){ e.preventDefault(); openSoon('access'); return; }
+    var l=e.target.closest('[data-portal]'); if(l && PORTAL_URL==='#'){ e.preventDefault(); openSoon('login'); }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && layer.innerHTML) close(); });
+})();
+</script>
+<script>
+/*!
+ * MPC Hero Connections – ambient dot-grid animation for the homepage hero.
+ * My Property Connections Design System · Connections pattern in motion.
+ *
+ * Usage:
+ *   1. Add data-mpc-connections to the hero section element.
+ *   2. Load this file with a script tag using the defer attribute,
+ *      e.g. src="/js/mpc-hero-connections.js". It is also safe to paste inline.
+ *
+ * The script adds its own <canvas> as the first child of every element with
+ * [data-mpc-connections]. The element needs position:relative (or absolute)
+ * and its content should sit above z-index 0.
+ *
+ * Optional data attributes on the element:
+ *   data-region="0.5"   left edge of the area nodes can appear in, as a fraction of width (desktop). Default 0.5.
+ *   data-speed="1"      animation speed multiplier. Default 1.
+ *   data-colour="#e1fcad"  node and line colour. Default: CSS var --brand-lime, else #e1fcad.
+ *   data-no-cross       add this to stop new lines crossing visible ones. Default: crossings allowed.
+ *   data-avoid=".sel"   on mobile, keep nodes above this element (e.g. the headline block).
+ *
+ * Behaviour:
+ *   - Random path: each node is 3–6 grid squares from the last, in a random direction.
+ *     Lines may occasionally cross unless data-no-cross is set.
+ *   - Pauses when the hero is off screen or the tab is hidden (saves battery and CPU).
+ *   - prefers-reduced-motion: draws one still constellation, no movement.
+ */
+(function () {
+  'use strict';
+
+  var PITCH = 24;          // grid spacing, matches space-6
+  var STEP = 1500;         // average ms between new nodes
+  var DRAW = 800;          // ms for a line to draw
+  var LIFE = 6200;         // ms a node or line stays at full strength
+  var FADE = 1600;         // ms to fade out
+  var EASE = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function hexToRgb(hex) {
+    var h = String(hex).trim().replace('#', '');
+    if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+    var n = parseInt(h, 16);
+    if (isNaN(n) || h.length !== 6) return [225, 252, 173];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function Connections(host) {
+    var cssLime = getComputedStyle(document.documentElement).getPropertyValue('--brand-lime');
+    var rgb = hexToRgb(host.dataset.colour || cssLime || '#e1fcad');
+    var RGB = rgb.join(',');
+    var region = parseFloat(host.dataset.region || '0.5');
+    var speed = parseFloat(host.dataset.speed || '1');
+    var noCross = host.hasAttribute('data-no-cross');
+    var avoidSel = host.dataset.avoid || '';
+
+    var cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block';
+    host.insertBefore(cv, host.firstChild);
+    var ctx = cv.getContext('2d');
+
+    var W = 0, H = 0, dpr = 1, grid = null;
+    var nodes = [], links = [], clock = 0, nextAt = 0, last = 0;
+    var running = false, visible = true, onScreen = true, raf = 0;
+
+    function snap(v) { return Math.round(v / PITCH) * PITCH; }
+
+    // true if segment p1-p2 crosses segment p3-p4
+    function crosses(p1, p2, p3, p4) {
+      function o(a, b, c) { return Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)); }
+      return o(p1, p2, p3) !== o(p1, p2, p4) && o(p3, p4, p1) !== o(p3, p4, p2);
+    }
+
+    function resize() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = host.clientWidth; H = host.clientHeight;
+      if (!W || !H) return;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      grid = document.createElement('canvas');
+      grid.width = cv.width; grid.height = cv.height;
+      var g = grid.getContext('2d');
+      g.scale(dpr, dpr);
+      g.fillStyle = host.dataset.grid || 'rgba(255,255,255,.16)';
+      for (var y = PITCH; y < H; y += PITCH) {
+        for (var x = PITCH; x < W; x += PITCH) {
+          g.beginPath(); g.arc(x, y, 1.4, 0, Math.PI * 2); g.fill();
+        }
+      }
+      // keep live nodes that still fit; drop the rest
+      nodes = nodes.filter(function (n) { return n.x < W - PITCH && n.y < H - PITCH; });
+      links = links.filter(function (l) { return nodes.indexOf(l.a) > -1 && nodes.indexOf(l.b) > -1; });
+      if (reduce) drawStill(); else if (!running) draw();
+    }
+
+    function bounds() {
+      var mobile = W < 760;
+      var maxYm = H * 0.45;
+      if (mobile && avoidSel) {
+        var av = host.querySelector(avoidSel);
+        if (av) {
+          var top = av.getBoundingClientRect().top - host.getBoundingClientRect().top;
+          maxYm = Math.max(PITCH * 6, Math.min(maxYm, top - PITCH * 2));
+        }
+      }
+      return {
+        minX: mobile ? PITCH * 2 : W * region,
+        maxX: W - PITCH * 2,
+        minY: PITCH * 4,
+        // on mobile keep nodes in the top half, above the headline
+        maxY: mobile ? maxYm : H - PITCH * 3
+      };
+    }
+
+    function pickNext() {
+      var b = bounds();
+      var prev = null;
+      for (var k = nodes.length - 1; k >= 0; k--) { if (!nodes[k].dead) { prev = nodes[k]; break; } }
+      for (var i = 0; i < 30; i++) {
+        var x, y;
+        if (!prev) {
+          x = snap(b.minX + Math.random() * (b.maxX - b.minX));
+          y = snap(b.minY + Math.random() * (b.maxY - b.minY));
+        } else {
+          var a = Math.random() * Math.PI * 2, d = PITCH * (3 + Math.floor(Math.random() * 4));
+          x = snap(prev.x + Math.cos(a) * d); y = snap(prev.y + Math.sin(a) * d);
+        }
+        if (x < b.minX || x > b.maxX || y < b.minY || y > b.maxY) continue;
+        var tooClose = nodes.some(function (n) { return !n.dead && Math.hypot(n.x - x, n.y - y) < PITCH * 2; });
+        if (tooClose) continue;
+        // optional: never cross a line that's still on screen
+        if (noCross && prev && links.some(function (l) { return l.a !== prev && l.b !== prev && crosses(prev, { x: x, y: y }, l.a, l.b); })) continue;
+        return { x: x, y: y };
+      }
+      return null;
+    }
+
+    function spawn() {
+      var p = pickNext(); if (!p) { nodes.forEach(function (n) { n.dead = true; }); return; }
+      var n = { x: p.x, y: p.y, born: clock, big: Math.random() < 0.35 };
+      var prev = null;
+      for (var k = nodes.length - 1; k >= 0; k--) {
+        var m = nodes[k]; if (!m.dead && clock - m.born < LIFE - DRAW) { prev = m; break; }
+      }
+      if (prev) links.push({ a: prev, b: n, born: clock });
+      nodes.push(n);
+    }
+
+    function alphaFor(born) {
+      var age = clock - born;
+      return age < LIFE ? 1 : Math.max(0, 1 - (age - LIFE) / FADE);
+    }
+
+    function draw() {
+      if (!grid) return;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(grid, 0, 0);
+      ctx.scale(dpr, dpr);
+
+      links = links.filter(function (l) { return alphaFor(l.born) > 0; });
+      links.forEach(function (l) {
+        var t = EASE(Math.min(1, (clock - l.born) / DRAW)), al = alphaFor(l.born);
+        ctx.strokeStyle = 'rgba(' + RGB + ',' + (0.75 * al) + ')';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(l.a.x, l.a.y);
+        ctx.lineTo(l.a.x + (l.b.x - l.a.x) * t, l.a.y + (l.b.y - l.a.y) * t);
+        ctx.stroke();
+      });
+
+      nodes = nodes.filter(function (n) { var a = alphaFor(n.born); if (a <= 0) n.dead = true; return a > 0; });
+      nodes.forEach(function (n) {
+        var age = clock - n.born, al = alphaFor(n.born);
+        var grow = EASE(Math.min(1, Math.max(0, (age - DRAW * 0.6) / 450)));
+        var r = 1.4 + (n.big ? 5 : 3.6) * grow;
+        // neighbouring dots brighten
+        ctx.fillStyle = 'rgba(' + RGB + ',' + (0.22 * al * grow) + ')';
+        for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+          if ((!dx && !dy) || Math.hypot(dx, dy) > 2.3) continue;
+          ctx.beginPath(); ctx.arc(n.x + dx * PITCH, n.y + dy * PITCH, 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+        // pulse ring on arrival
+        var pt = (age - DRAW * 0.6) / 1200;
+        if (pt > 0 && pt < 1) {
+          ctx.strokeStyle = 'rgba(' + RGB + ',' + (0.5 * (1 - pt) * al) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(n.x, n.y, r + pt * 18, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(' + RGB + ',' + al + ')';
+        ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    function drawStill() {
+      if (!grid) return;
+      var b = bounds();
+      var cx = snap((b.minX + b.maxX) / 2), cy = snap((b.minY + b.maxY) / 2);
+      var pts = [[-5, -2], [-1, 1], [3, -3], [5, 2], [1, 5]].map(function (p, i) {
+        return { x: cx + p[0] * PITCH, y: cy + p[1] * PITCH, big: i === 1 };
+      });
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(grid, 0, 0);
+      ctx.scale(dpr, dpr);
+      ctx.strokeStyle = 'rgba(' + RGB + ',.75)'; ctx.lineWidth = 1.5;
+      [[0, 1], [1, 2], [1, 4], [2, 3]].forEach(function (w) {
+        ctx.beginPath(); ctx.moveTo(pts[w[0]].x, pts[w[0]].y); ctx.lineTo(pts[w[1]].x, pts[w[1]].y); ctx.stroke();
+      });
+      ctx.fillStyle = 'rgb(' + RGB + ')';
+      pts.forEach(function (p) { ctx.beginPath(); ctx.arc(p.x, p.y, p.big ? 6.4 : 5, 0, Math.PI * 2); ctx.fill(); });
+    }
+
+    function frame(now) {
+      if (!running) return;
+      var dt = Math.min(64, now - (last || now)); last = now;
+      clock += dt * speed;
+      if (clock >= nextAt) { spawn(); nextAt = clock + STEP * (0.75 + Math.random() * 0.5); }
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+
+    function update() {
+      var should = !reduce && visible && onScreen;
+      if (should && !running) { running = true; last = 0; raf = requestAnimationFrame(frame); }
+      else if (!should && running) { running = false; cancelAnimationFrame(raf); }
+    }
+
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
+    else window.addEventListener('resize', resize);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; update(); }).observe(host);
+    }
+    document.addEventListener('visibilitychange', function () { visible = !document.hidden; update(); });
+
+    resize();
+    update();
+  }
+
+  function init() {
+    var hosts = document.querySelectorAll('[data-mpc-connections]');
+    for (var i = 0; i < hosts.length; i++) {
+      if (!hosts[i].__mpcConnections) { hosts[i].__mpcConnections = true; Connections(hosts[i]); }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+
+
+</body>
+</html>
